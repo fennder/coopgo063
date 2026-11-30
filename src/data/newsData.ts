@@ -21,6 +21,27 @@ export interface NewsItem {
 
 export const newsArticles: NewsItem[] = [
   {
+    id: 16,
+    slug: 'cartao-fidelidade-coop63-cada-10-corridas-ganhe-10-reais-credito',
+    image: '/assets/aistudio/Cartao_11973902.jpeg',
+    category: 'Comunicado',
+    categories: ['Passageiros', 'Comunicado'],
+    title: 'Cartão Fidelidade COOP63: a cada 10 corridas, ganhe R$ 10,00 em crédito!',
+    summary: 'É simples: use o app COOP63, complete 10 corridas e receba R$ 10,00 de crédito na sua conta para viajar ainda mais pagando menos.',
+    content: [
+      'CARTÃO FIDELIDADE COOP63 — A CADA 10 CORRIDAS, GANHE R$ 10,00 EM CRÉDITO! 🚘💚',
+      'Agora ficou ainda mais vantajoso se deslocar pela cidade com a COOP63. Chegou o Cartão Fidelidade COOP63, pensado para recompensar quem escolhe o nosso aplicativo no dia a dia.',
+      'É simples: use o app COOP63, complete 10 corridas e receba R$ 10,00 de crédito na sua conta.',
+      '### Como aproveitar',
+      '• Baixe ou abra o aplicativo COOP63 Passageiro;\n• Solicite suas viagens normalmente com segurança, conforto e preço justo;\n• A cada 10 corridas concluídas, ganhe R$ 10,00 em crédito direto na sua conta para usar nas próximas viagens!',
+      'Chame seus amigos e familiares, compartilhe essa novidade e aproveite todos os benefícios de rodar com a nossa cooperativa.',
+      'COOP63 — Mobilidade que conecta.'
+    ],
+    date: '30 de novembro de 2026',
+    isoDate: '2026-11-30',
+    readTime: '2 min de leitura'
+  },
+  {
     id: 15,
     slug: 'visita-institucional-da-ocb-sede-coop63',
     image: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_11.17.47__1__4bb5f274.jpeg',
