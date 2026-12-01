@@ -226,7 +226,7 @@ async function main() {
       canonicalPath: '/motoristas',
       title: 'Para Motoristas | Seja Cooperado na Coop63',
       description:
-        'Sem passe antecipado: na Coop63 você só paga 15% quando roda, tem voz nas assembleias e suporte humano em Palmas. Baixe o app Motorista.',
+        'Sem passe antecipado: na Coop63 você não paga taxa quando roda, tem voz nas assembleias e suporte humano em Palmas. Baixe o app Motorista.',
       image: resolveImageUrl('motorista_camisa_coop63_1794501549713.webp'),
       jsonLd: {
         '@type': 'BreadcrumbList',

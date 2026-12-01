@@ -29,7 +29,7 @@ export function DriversPage() {
     <div>
       <SeoHead
         title="Para Motoristas | Seja Cooperado na Coop63"
-        description="Sem passe antecipado: na Coop63 você só paga 15% quando roda, tem voz nas assembleias e suporte humano em Palmas. Baixe o app Motorista."
+        description="Sem passe antecipado: na Coop63 você não paga taxa quando roda, tem voz nas assembleias e suporte humano em Palmas. Baixe o app Motorista."
         path="/motoristas"
         image={drvImgSrc}
         jsonLd={breadcrumbJsonLd}

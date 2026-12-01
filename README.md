@@ -111,6 +111,13 @@ O portal está preparado para o **Google Analytics 4** com integração nativa a
 
 ---
 
+## Documentação Técnica e Próximos Passos
+
+- **[Relatório de Auditoria e Melhorias (`docs/RELATORIO_MELHORIAS_SITE.md`)](./docs/RELATORIO_MELHORIAS_SITE.md):** Levantamento detalhado de otimizações em performance/WebP, limpeza de ativos, Analytics/LGPD, SEO, acessibilidade e conversão.
+- **[Planejamento CMS Firebase + Netlify (`docs/PLANEJAMENTO_CMS_FIREBASE_NETLIFY.md`)](./docs/PLANEJAMENTO_CMS_FIREBASE_NETLIFY.md):** Arquitetura completa para transformar o site em CMS usando Firestore, Storage, Firebase Authentication (login com **e-mail e senha independentes do Google**) e deploy automatizado com pré-renderização SEO na Netlify.
+
+---
+
 ## Canais Oficiais da Coop63
 
 - **Site:** [https://coop63.coop.br](https://coop63.coop.br)

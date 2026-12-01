@@ -372,7 +372,7 @@ export function NewsDetailPage() {
                       <span>Premissa da Cooperativa</span>
                     </div>
                     <h4 className="text-xl sm:text-2xl font-black text-white leading-tight mb-4">
-                      NA COOP63 NÃO HÁ PASSE: <span className="text-brand-green">você só paga quando roda (15% por corrida).</span>
+                      NA COOP63 NÃO HÁ PASSE: <span className="text-brand-green">você só roda, sem taxa.</span>
                     </h4>
                     <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 text-sm sm:text-base text-gray-200 leading-relaxed font-medium">
                       <p className="mb-2 text-brand-green font-bold text-xs uppercase tracking-wider">A conta que liberta o motorista:</p>
