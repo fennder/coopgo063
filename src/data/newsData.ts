@@ -2,6 +2,7 @@ import newsAppImg from '../assets/images/news_app_coop63_1788912399020.webp';
 import driverInCarImg from '../assets/images/motorista_camisa_branca_1794492908369.webp';
 import supermarketImg from '../assets/images/supermercado_camisa_verde_1794493072031.webp';
 import stjDriverImg from '../assets/images/coop63_stj_decisao_motorista_1794945412714.webp';
+import corporateHeroImg from '../assets/images/hero_coop63_branded.webp';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63';
 
@@ -20,6 +21,35 @@ export interface NewsItem {
 }
 
 export const newsArticles: NewsItem[] = [
+  {
+    id: 17,
+    slug: 'coop63-oferece-solucao-mobilidade-corporativa-empresas-instituicoes-palmas',
+    image: corporateHeroImg,
+    category: 'Comunicado',
+    categories: ['Comunicado', 'Coop63'],
+    title: 'COOP63 oferece solução de mobilidade corporativa para empresas e instituições em Palmas',
+    summary: 'Gestão de deslocamentos, praticidade e valorização de uma solução local de mobilidade urbana para empresas, órgãos públicos e instituições em Palmas.',
+    content: [
+      'Gestão de deslocamentos, praticidade e valorização de uma solução local de mobilidade urbana.',
+      'Empresas e instituições que precisam organizar o transporte de colaboradores, clientes, fornecedores e visitantes agora podem contar com uma alternativa local: a COOP63 – Cooperativa de Mobilidade Urbana.',
+      'A cooperativa oferece soluções de transporte corporativo por meio de sua plataforma digital, permitindo que organizações utilizem o serviço de transporte por aplicativo para atender às suas demandas de deslocamento, com mais praticidade, organização e eficiência.',
+      'A proposta é facilitar a gestão da mobilidade institucional, possibilitando a contratação de corridas para compromissos profissionais, reuniões, visitas técnicas, deslocamentos administrativos, participação em eventos, treinamentos e outras atividades relacionadas ao funcionamento da organização.',
+      '### Mobilidade corporativa com identidade local',
+      'Por meio da COOP63, empresas e instituições podem contar com uma rede local de motoristas cooperados, fortalecendo a economia de Palmas e contribuindo para o desenvolvimento do cooperativismo.',
+      'A solução busca atender tanto às necessidades recorrentes de transporte quanto às demandas eventuais, oferecendo uma alternativa para organizações que desejam simplificar seus deslocamentos e contar com um serviço de mobilidade estruturado por uma cooperativa local.',
+      '### Uma solução para diferentes necessidades',
+      'O serviço pode ser utilizado por:\n• Empresas privadas e estabelecimentos comerciais;\n• Órgãos públicos e entidades da administração pública;\n• Instituições de ensino;\n• Clínicas, hospitais e estabelecimentos de saúde;\n• Associações, sindicatos e entidades representativas;\n• Organizadores de eventos, congressos e treinamentos.',
+      'A COOP63 está aberta ao diálogo com organizações interessadas em estabelecer parcerias e desenvolver soluções de mobilidade adequadas às suas necessidades.',
+      '### Fortalecendo a mobilidade e a economia local',
+      'Fundada em 3 de agosto de 2026, em Palmas, a COOP63 nasceu com o propósito de promover um modelo de mobilidade urbana baseado no cooperativismo, na participação dos motoristas e na valorização dos serviços locais.',
+      'Ao contratar os serviços da cooperativa, a organização também contribui para o fortalecimento do empreendedorismo cooperativo e da economia regional.',
+      'COOP63 – Mobilidade que conecta.',
+      'Entre em contato e conheça nossas soluções de mobilidade corporativa.\n\nCOOP63 – Cooperativa de Mobilidade Urbana\nPalmas – Tocantins\nInstagram: @coop63.oficial\nSite: coop63.coop.br'
+    ],
+    date: '3 de dezembro de 2026',
+    isoDate: '2026-12-03',
+    readTime: '3 min de leitura'
+  },
   {
     id: 16,
     slug: 'cartao-fidelidade-coop63-cada-10-corridas-ganhe-10-reais-credito',
