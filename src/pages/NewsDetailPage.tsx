@@ -178,6 +178,7 @@ export function NewsDetailPage() {
               alt={article.title}
               fetchPriority="high"
               loading="eager"
+              referrerPolicy="no-referrer"
               className="relative z-10 w-auto h-full max-h-[580px] max-w-full object-contain mx-auto py-2 sm:py-3 shadow-2xl rounded-2xl"
             />
           </div>
@@ -420,7 +421,33 @@ export function NewsDetailPage() {
               }
               return (
                 <p key={idx} className="whitespace-pre-line">
-                  {paragraph}
+                  {paragraph.split(/(https?:\/\/[^\s]+)/g).map((part, pIdx) => {
+                    if (part === 'https://coop63.coop.br/contato') {
+                      return (
+                        <Link
+                          key={pIdx}
+                          to="/contato"
+                          className="text-brand-navy font-bold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors"
+                        >
+                          {part}
+                        </Link>
+                      );
+                    }
+                    if (/^https?:\/\//.test(part)) {
+                      return (
+                        <a
+                          key={pIdx}
+                          href={part}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-brand-navy font-bold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors"
+                        >
+                          {part}
+                        </a>
+                      );
+                    }
+                    return part;
+                  })}
                 </p>
               );
             })}

@@ -3,6 +3,7 @@ import driverInCarImg from '../assets/images/motorista_camisa_branca_17944929083
 import supermarketImg from '../assets/images/supermercado_camisa_verde_1794493072031.webp';
 import stjDriverImg from '../assets/images/coop63_stj_decisao_motorista_1794945412714.webp';
 import corporateHeroImg from '../assets/images/hero_coop63_branded.webp';
+import driverCycleImg from '../assets/images/motorista_ciclo_tenso_1796738517848.webp';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63';
 
@@ -21,6 +22,40 @@ export interface NewsItem {
 }
 
 export const newsArticles: NewsItem[] = [
+  {
+    id: 18,
+    slug: 'motorista-voce-ja-parou-para-pensar-no-ciclo-do-passe',
+    image: driverCycleImg,
+    category: 'Motoristas',
+    categories: ['Motoristas'],
+    title: 'Motorista, você já parou para pensar no ciclo em que está preso?',
+    summary: 'Precisamos conversar com sinceridade sobre a prática do passe, o ciclo de subsídios e por que precisamos trocar a lógica da sobrevivência pela sustentabilidade.',
+    content: [
+      '🚨 MOTORISTA, VOCÊ JÁ PAROU PARA PENSAR NO CICLO EM QUE ESTÁ PRESO?',
+      'Precisamos conversar com muita sinceridade sobre a prática do PASSE.',
+      'O passe pode até parecer uma vantagem imediata, mas precisamos olhar para o que acontece por trás dessa prática.',
+      'O dinheiro arrecadado com o passe acaba sendo utilizado para subsidiar corridas oferecidas aos passageiros por valores extremamente baixos, muitas vezes inferiores a R$ 1,00 por quilômetro rodado.',
+      'E aqui está o problema: cria-se um ciclo vicioso que parece não ter fim.',
+      'Mas quem está pagando essa conta, no final das contas? O próprio sistema de trabalho do motorista.',
+      'Mesmo que a COOP63 reduza sua taxa administrativa a ZERO, ainda assim não conseguiríamos chegar perto de determinados preços praticados pela Uber e pela 99 quando essas plataformas utilizam estratégias próprias de descontos e subsídios.',
+      'Isso demonstra que não podemos construir nossa competitividade exclusivamente em cima de preços artificialmente baixos.',
+      'PRECISAMOS SAIR DA LÓGICA DA SOBREVIVÊNCIA E ENTRAR NA LÓGICA DA SUSTENTABILIDADE.',
+      'Pense no seguinte: são R$ 46,00 por dia que poderiam estar permanecendo no seu bolso.',
+      'Em vez de entregar esse dinheiro para alimentar um ciclo de descontos, você poderia utilizá-lo para:\n• Pagar as despesas da sua casa;\n• Contratar ou manter um seguro para o veículo;\n• Fazer a manutenção preventiva;\n• Construir uma reserva financeira;\n• Pagar parcelas e reduzir suas dívidas;\n• Ter tranquilidade para enfrentar um imprevisto.',
+      'Faça uma reflexão: se amanhã você sofrer um acidente, tiver um problema mecânico ou precisar trocar um pneu, terá dinheiro reservado? Se ficar três ou cinco dias sem trabalhar, conseguirá manter as despesas da sua família?',
+      'O carro é o seu instrumento de trabalho. Se você não consegue preservar o seu veículo, não consegue preservar a sua fonte de renda.',
+      'Não adianta trabalhar muito, fazer dezenas de corridas e movimentar dinheiro todos os dias se, no final do mês, você não consegue formar uma reserva, quitar suas obrigações ou cuidar do seu patrimônio.',
+      'A COOP63 acredita que o motorista precisa ganhar dinheiro, e não apenas movimentar dinheiro.',
+      'Nosso objetivo não pode ser oferecer a corrida mais barata da cidade a qualquer custo. Nosso objetivo precisa ser oferecer um serviço competitivo, com preço justo para o passageiro e remuneração digna para quem dirige.',
+      'Motorista, não confunda faturamento com lucro. Não confunda quantidade de corridas com prosperidade. E não confunda desconto para o passageiro com vantagem para quem trabalha.',
+      'O dinheiro que fica no seu bolso também é parte do sucesso da cooperativa.',
+      'Precisamos romper esse ciclo. Precisamos valorizar nosso trabalho, nosso veículo e, principalmente, nossa família.',
+      'COOP63 — Mobilidade que conecta, trabalho que valoriza!'
+    ],
+    date: '8 de dezembro de 2026',
+    isoDate: '2026-12-08',
+    readTime: '4 min de leitura'
+  },
   {
     id: 17,
     slug: 'coop63-oferece-solucao-mobilidade-corporativa-empresas-instituicoes-palmas',
@@ -44,7 +79,7 @@ export const newsArticles: NewsItem[] = [
       'Fundada em 3 de agosto de 2026, em Palmas, a COOP63 nasceu com o propósito de promover um modelo de mobilidade urbana baseado no cooperativismo, na participação dos motoristas e na valorização dos serviços locais.',
       'Ao contratar os serviços da cooperativa, a organização também contribui para o fortalecimento do empreendedorismo cooperativo e da economia regional.',
       'COOP63 – Mobilidade que conecta.',
-      'Entre em contato e conheça nossas soluções de mobilidade corporativa.\n\nCOOP63 – Cooperativa de Mobilidade Urbana\nPalmas – Tocantins\nInstagram: @coop63.oficial\nSite: coop63.coop.br'
+      'Entre em contato e conheça nossas soluções de mobilidade corporativa.\n\nCOOP63 – Cooperativa de Mobilidade Urbana\nPalmas – Tocantins\nInstagram: @coop63.oficial\nSite: https://coop63.coop.br/contato'
     ],
     date: '3 de dezembro de 2026',
     isoDate: '2026-12-03',

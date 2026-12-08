@@ -251,20 +251,50 @@ export function ComunicadoModal() {
               );
             }
 
+            const renderTextWithLinks = (text: string) =>
+              text.split(/(https?:\/\/[^\s]+)/g).map((part, pIdx) => {
+                if (part === 'https://coop63.coop.br/contato') {
+                  return (
+                    <Link
+                      key={pIdx}
+                      to="/contato"
+                      onClick={() => handleClose('read_full')}
+                      className="text-brand-navy underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors"
+                    >
+                      {part}
+                    </Link>
+                  );
+                }
+                if (/^https?:\/\//.test(part)) {
+                  return (
+                    <a
+                      key={pIdx}
+                      href={part}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-navy underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors"
+                    >
+                      {part}
+                    </a>
+                  );
+                }
+                return part;
+              });
+
             if (idx === latestComunicado.content.length - 1 && paragraph.includes('COOP63')) {
               return (
                 <p
                   key={idx}
-                  className="font-extrabold text-brand-navy pt-2 border-t border-gray-100"
+                  className="font-extrabold text-brand-navy pt-2 border-t border-gray-100 whitespace-pre-line"
                 >
-                  {paragraph}
+                  {renderTextWithLinks(paragraph)}
                 </p>
               );
             }
 
             return (
               <p key={idx} className="whitespace-pre-line">
-                {paragraph}
+                {renderTextWithLinks(paragraph)}
               </p>
             );
           })}
