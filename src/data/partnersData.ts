@@ -20,6 +20,13 @@ export const partnersData: PartnerItem[] = [
     link: 'https://somoscooperativismo.coop.br/institucional/ocb',
     active: true,
   },
+  {
+    id: 2,
+    name: 'SomosCoop',
+    image: '/assets/aistudio/somoscoop_135e0f27.webp',
+    link: 'https://somos.coop.br',
+    active: true,
+  },
 ];
 
 export const activePartners: PartnerItem[] = partnersData.filter(

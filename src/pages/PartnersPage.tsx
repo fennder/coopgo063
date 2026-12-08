@@ -44,7 +44,15 @@ export function PartnersPage() {
       {/* Main Content */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+          <div
+            className={`grid grid-cols-1 gap-8 justify-items-center ${
+              activePartners.length === 1
+                ? 'max-w-md mx-auto'
+                : activePartners.length === 2
+                  ? 'sm:grid-cols-2 max-w-3xl mx-auto'
+                  : 'sm:grid-cols-2 lg:grid-cols-3'
+            }`}
+          >
             {activePartners.map((partner) => (
               <a
                 key={partner.id}
