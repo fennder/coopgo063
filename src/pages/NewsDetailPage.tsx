@@ -1,7 +1,8 @@
 import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { newsArticles } from '../data/newsData';
-import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, Check } from 'lucide-react';
+import { partnersData } from '../data/partnersData';
+import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, Check, MapPin, ExternalLink, Handshake } from 'lucide-react';
 import { CTA } from '../components/CTA';
 import { SeoHead } from '../components/SeoHead';
 
@@ -415,6 +416,114 @@ export function NewsDetailPage() {
                           <span className="text-xs">↗</span>
                         </a>
                       </div>
+                    </div>
+                  </div>
+                );
+              }
+              if (paragraph.startsWith('PARTNER:')) {
+                const partnerId = Number(paragraph.replace('PARTNER:', '').trim());
+                const partner = partnersData.find((p) => p.id === partnerId);
+                if (!partner) return null;
+
+                return (
+                  <div
+                    key={idx}
+                    className="not-prose my-8 p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-gray-50 to-white border-2 border-brand-green/30 shadow-md flex flex-col sm:flex-row items-center gap-6"
+                  >
+                    <a
+                      href={partner.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={partner.name}
+                      className="w-full sm:w-52 h-28 rounded-2xl bg-white border border-gray-200 hover:border-brand-green p-4 flex items-center justify-center shrink-0 shadow-sm transition-all hover:shadow-md"
+                    >
+                      <img
+                        src={partner.image}
+                        alt={partner.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-20 w-auto max-w-full object-contain"
+                      />
+                    </a>
+                    <div className="flex-1 text-center sm:text-left">
+                      <div className="inline-flex items-center gap-1.5 text-brand-navy bg-brand-green/20 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider mb-2">
+                        <Handshake className="w-3.5 h-3.5 text-brand-green" />
+                        <span>Parceiro Oficial Coop63</span>
+                      </div>
+                      <h4 className="text-xl font-extrabold text-brand-navy mb-2">
+                        {partner.name}
+                      </h4>
+                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 mt-3">
+                        <a
+                          href={partner.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-brand-navy font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition-colors shadow-sm"
+                        >
+                          <span>Acessar perfil do parceiro</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                        <Link
+                          to="/parceiros"
+                          className="inline-flex items-center gap-1.5 text-brand-navy hover:text-brand-green font-bold text-xs sm:text-sm px-4 py-2 rounded-full border border-gray-300 bg-white transition-colors"
+                        >
+                          <span>Ver todos os parceiros</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              if (paragraph.startsWith('MAP:')) {
+                const [title, address, mapsUrl, embedQuery] = paragraph
+                  .replace('MAP:', '')
+                  .split('|')
+                  .map((s) => s.trim());
+                const query = embedQuery || address || title;
+                const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+                const externalHref =
+                  mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+                return (
+                  <div
+                    key={idx}
+                    className="not-prose my-8 rounded-3xl overflow-hidden border border-gray-200 shadow-lg bg-white"
+                  >
+                    <div className="bg-brand-navy px-5 sm:px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <div className="p-2 rounded-xl bg-brand-green/20 text-brand-green shrink-0 mt-0.5">
+                          <MapPin className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-extrabold text-base sm:text-lg text-white leading-snug">
+                            {title || 'Localização'}
+                          </h4>
+                          {address && (
+                            <p className="text-xs sm:text-sm text-gray-300 mt-0.5">
+                              {address}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <a
+                        href={externalHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-hover text-brand-navy font-black text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors shrink-0 shadow-sm"
+                      >
+                        <span>Abrir no Google Maps</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                    <div className="w-full h-72 sm:h-80 bg-gray-100">
+                      <iframe
+                        title={title || 'Mapa de localização'}
+                        src={embedSrc}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="w-full h-full border-0"
+                        allowFullScreen
+                      />
                     </div>
                   </div>
                 );

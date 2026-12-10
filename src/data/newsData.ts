@@ -4,6 +4,7 @@ import supermarketImg from '../assets/images/supermercado_camisa_verde_179449307
 import stjDriverImg from '../assets/images/coop63_stj_decisao_motorista_1794945412714.webp';
 import corporateHeroImg from '../assets/images/hero_coop63_branded.webp';
 import driverCycleImg from '../assets/images/motorista_ciclo_tenso_1796738517848.webp';
+import fragataAchievementImg from '../assets/images/conquista_fragata_camisa_branca_1796921334371.webp';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63';
 
@@ -22,6 +23,31 @@ export interface NewsItem {
 }
 
 export const newsArticles: NewsItem[] = [
+  {
+    id: 19,
+    slug: 'parceria-fragata-lavajato-ducha-aspiracao-40-reais-cooperados-coop63',
+    image: fragataAchievementImg,
+    category: 'Motoristas',
+    categories: ['Motoristas', 'Coop63'],
+    title: 'Nova conquista para os cooperados: parceria com o Grupo Fragata Lavajato garante ducha + aspiração por R$ 40,00',
+    summary: 'Parceria fechada com o Fragata (Assaí 402 Sul) oferece ducha básica + aspiração por R$ 40,00 de terça a sexta-feira, exclusivo para cooperados da COOP63 e por tempo indeterminado.',
+    content: [
+      'MAIS UMA CONQUISTA PARA QUEM RODA COM A COOP63! 🚘✨',
+      'Tem novidade boa chegando para valorizar ainda mais o dia a dia dos nossos motoristas cooperados em Palmas. A COOP63 acaba de fechar uma parceria exclusiva com o nosso parceiro Grupo Fragata Lavajato, trazendo economia real nos cuidados com o seu veículo.',
+      'Sabemos que manter o carro sempre limpo e apresentável faz toda a diferença na avaliação dos passageiros e no seu bem-estar durante a jornada de trabalho. Agora, essa rotina ficou mais leve no bolso!',
+      '### Condições exclusivas da parceria',
+      '• Serviço: Ducha básica + aspiração interna por apenas R$ 40,00;\n• Dias válidos: De terça a sexta-feira;\n• Horário de funcionamento do Lava Jato Fragata: Das 8h às 17h30;\n• Público: Benefício exclusivo para motoristas cooperados da COOP63;\n• Vigência: Por tempo indeterminado.',
+      '### Conheça nosso parceiro',
+      'PARTNER:3',
+      '### Onde utilizar — Fragata Assaí 402 Sul',
+      'O benefício já está disponível na unidade Fragata Lavajato localizada junto ao Assaí Atacadista da Quadra 402 Sul, em Palmas – TO, com funcionamento das 8h às 17h30. Confira no mapa abaixo como chegar:',
+      'MAP:Fragata Lavajato — Unidade Assaí 402 Sul | Quadra 402 Sul (ACSU-SE 40), próximo ao Assaí Atacadista, Plano Diretor Sul — Palmas, TO | https://www.google.com/maps/search/?api=1&query=Fragata+Lavajato+Assai+402+Sul+Palmas+TO | Assaí Atacadista 402 Sul Palmas TO',
+      'COOP63 — Mobilidade que conecta, parcerias que valorizam!'
+    ],
+    date: '10 de dezembro de 2026',
+    isoDate: '2026-12-10',
+    readTime: '2 min de leitura'
+  },
   {
     id: 18,
     slug: 'motorista-voce-ja-parou-para-pensar-no-ciclo-do-passe',

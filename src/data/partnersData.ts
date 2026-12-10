@@ -27,6 +27,20 @@ export const partnersData: PartnerItem[] = [
     link: 'https://somos.coop.br',
     active: true,
   },
+  {
+    id: 3,
+    name: 'Grupo Fragata Lavajato',
+    image: '/assets/aistudio/fragata_dcd30cb2.png',
+    link: 'https://www.instagram.com/fragatalavajato',
+    active: true,
+  },
+  {
+    id: 4,
+    name: 'Sicoob',
+    image: '/assets/aistudio/sicoob_ed8ce3dd.webp',
+    link: 'https://www.sicoob.com.br',
+    active: true,
+  },
 ];
 
 export const activePartners: PartnerItem[] = partnersData.filter(
