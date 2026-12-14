@@ -301,7 +301,7 @@ export function ComunicadoModal() {
         </div>
 
         {/* Rodapé com ações de leitura */}
-        <div className="px-5 sm:px-7 py-4 bg-gray-50 border-t border-gray-200 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
+        <div className="px-5 sm:px-7 py-4 bg-gray-50 border-t border-gray-200 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
           <Link
             to={`/noticias/${latestComunicado.slug}`}
             onClick={() => handleClose('read_full')}

@@ -5,6 +5,8 @@ import stjDriverImg from '../assets/images/coop63_stj_decisao_motorista_17949454
 import corporateHeroImg from '../assets/images/hero_coop63_branded.webp';
 import driverCycleImg from '../assets/images/motorista_ciclo_tenso_1796738517848.webp';
 import fragataAchievementImg from '../assets/images/conquista_fragata_camisa_branca_1796921334371.webp';
+import driverCoopShirtImg from '../assets/images/motorista_camisa_coop63_1794501549713.webp';
+import passengerNaturalImg from '../assets/images/passageira_natural_1791509954174.webp';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63';
 
@@ -369,7 +371,7 @@ export const newsArticles: NewsItem[] = [
   {
     id: 5,
     slug: 'campanha-motorista-valorizado-reconhecido',
-    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&fm=webp',
+    image: driverCoopShirtImg,
     category: 'Motoristas',
     title: 'Campanha: Motorista Valorizado e Reconhecido',
     summary: 'A Coop63 valoriza quem move a nossa cidade! Conheça as premiações e incentivos exclusivos para os cooperados este mês.',
@@ -385,7 +387,7 @@ export const newsArticles: NewsItem[] = [
   {
     id: 4,
     slug: 'dicas-seguranca-praticidade-viagens-diarias',
-    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&fm=webp',
+    image: passengerNaturalImg,
     category: 'Passageiros',
     title: 'Dicas de segurança e praticidade para suas viagens diárias',
     summary: 'Confira nossas recomendações para uma viagem ainda mais segura, desde a solicitação até a chegada ao seu destino.',
@@ -434,7 +436,7 @@ export const newsArticles: NewsItem[] = [
   {
     id: 1,
     slug: 'atualizacao-aplicativo-coop63-versao-2-4',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&fm=webp',
+    image: newsAppImg,
     category: 'Coop63',
     title: 'Nova atualização do Aplicativo Coop63 disponível para download',
     summary: 'Versão 2.4 traz melhorias de estabilidade, menor consumo de bateria e cálculo de trajetos mais veloz.',

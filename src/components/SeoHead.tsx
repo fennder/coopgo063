@@ -8,6 +8,7 @@ export interface SeoHeadProps {
   description: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: string;
@@ -38,6 +39,7 @@ export function SeoHead({
   description,
   path = '/',
   image = DEFAULT_OG_IMAGE,
+  imageAlt,
   type = 'website',
   noindex = false,
   publishedTime,
@@ -48,6 +50,12 @@ export function SeoHead({
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = `${PRODUCTION_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`;
     const resolvedImage = resolveAbsoluteUrl(image || DEFAULT_OG_IMAGE);
+    const resolvedImageAlt = imageAlt || title;
+    const resolvedImageType = /\.png(\?|$)/i.test(resolvedImage)
+      ? 'image/png'
+      : /\.webp(\?|$)/i.test(resolvedImage)
+        ? 'image/webp'
+        : 'image/jpeg';
 
     document.title = title;
 
@@ -74,6 +82,9 @@ export function SeoHead({
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:image', resolvedImage);
+    setMetaTag('property', 'og:image:secure_url', resolvedImage);
+    setMetaTag('property', 'og:image:type', resolvedImageType);
+    setMetaTag('property', 'og:image:alt', resolvedImageAlt);
     if (type === 'article' && publishedTime) {
       setMetaTag('property', 'article:published_time', publishedTime);
     }
@@ -86,6 +97,7 @@ export function SeoHead({
     setMetaTag('name', 'twitter:title', title);
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', resolvedImage);
+    setMetaTag('name', 'twitter:image:alt', resolvedImageAlt);
 
     // Dynamic route-level JSON-LD
     const existingScript = document.getElementById('dynamic-route-jsonld');

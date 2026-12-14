@@ -1,27 +1,20 @@
 import React from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { newsArticles } from '../data/newsData';
 import { partnersData } from '../data/partnersData';
-import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, Check, MapPin, ExternalLink, Handshake } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, MapPin, ExternalLink, Handshake } from 'lucide-react';
 import { CTA } from '../components/CTA';
 import { SeoHead } from '../components/SeoHead';
+import { ShareNewsModal } from '../components/ShareNewsModal';
+import { getNewsCanonicalUrl, getNewsOgImageUrl } from '../utils/share';
 
 export function NewsDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const [copied, setCopied] = React.useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = React.useState(false);
 
   const article = newsArticles.find(
     (item) => item.slug === id || item.id === Number(id)
   );
-
-  const handleShare = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    }
-  };
 
   if (!article) {
     return (
@@ -47,7 +40,8 @@ export function NewsDetailPage() {
 
   const related = newsArticles.filter((item) => item.id !== article.id).slice(0, 3);
   const articlePath = `/noticias/${article.slug}`;
-  const articleAbsoluteUrl = `https://coop63.coop.br${articlePath}`;
+  const articleAbsoluteUrl = getNewsCanonicalUrl(article.slug);
+  const articleOgImageUrl = getNewsOgImageUrl(article.slug);
   const articleImageUrl = /^https?:\/\//i.test(article.image)
     ? article.image
     : `https://coop63.coop.br${article.image.startsWith('/') ? article.image : `/${article.image}`}`;
@@ -60,7 +54,7 @@ export function NewsDetailPage() {
       '@type': 'NewsArticle',
       headline: article.title,
       description: article.summary,
-      image: [articleImageUrl],
+      image: [articleOgImageUrl, articleImageUrl],
       datePublished: article.isoDate,
       dateModified: article.isoDate,
       articleSection: articleCategories.join(', '),
@@ -99,7 +93,8 @@ export function NewsDetailPage() {
         title={`${article.title} | Coop63`}
         description={article.summary.slice(0, 160)}
         path={articlePath}
-        image={article.image}
+        image={articleOgImageUrl}
+        imageAlt={article.title}
         type="article"
         publishedTime={article.isoDate}
         articleCategory={articleCategories.join(', ')}
@@ -131,11 +126,12 @@ export function NewsDetailPage() {
             </Link>
 
             <button
-              onClick={handleShare}
-              className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-full border border-gray-200 hover:border-brand-green text-gray-700 transition-colors"
+              type="button"
+              onClick={() => setIsShareModalOpen(true)}
+              className="inline-flex items-center gap-2 text-sm text-brand-navy hover:bg-brand-green-hover font-bold transition-colors px-4 py-2 rounded-full bg-brand-green shadow-sm"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-brand-green" /> : <Share2 className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Link Copiado!' : 'Compartilhar'}</span>
+              <Share2 className="w-4 h-4" />
+              <span>Compartilhar</span>
             </button>
           </div>
 
@@ -562,6 +558,21 @@ export function NewsDetailPage() {
             })}
           </div>
 
+          {/* Convite rápido de compartilhamento */}
+          <div className="mt-10 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm font-semibold text-gray-600">
+              Gostou da notícia? Envie o card interativo para WhatsApp, Telegram ou Instagram.
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsShareModalOpen(true)}
+              className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-brand-navy px-5 py-2.5 rounded-full font-extrabold text-sm transition-colors shadow-sm shrink-0"
+            >
+              <Share2 className="w-4 h-4" />
+              <span>Compartilhar notícia</span>
+            </button>
+          </div>
+
           {/* Action Box */}
           <div className="mt-12 p-8 rounded-2xl bg-brand-navy text-white flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
@@ -636,6 +647,12 @@ export function NewsDetailPage() {
       )}
 
       <CTA />
+
+      <ShareNewsModal
+        article={article}
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+      />
     </div>
   );
 }
