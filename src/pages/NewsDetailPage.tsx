@@ -190,18 +190,23 @@ export function NewsDetailPage() {
                 const parts = paragraph.replace('IMAGE:', '').split('|');
                 const src = parts[0]?.trim();
                 const caption = parts[1]?.trim() || '';
+                const isLightTheme = parts[2]?.trim() === 'light';
                 return (
                   <figure
                     key={idx}
-                    className="not-prose my-8 rounded-3xl overflow-hidden shadow-xl border border-gray-200 bg-brand-navy/95 max-w-sm sm:max-w-md mx-auto"
+                    className={`not-prose my-5 rounded-3xl overflow-hidden shadow-xl border border-gray-200 max-w-sm sm:max-w-md mx-auto ${
+                      isLightTheme ? 'bg-white' : 'bg-brand-navy/95'
+                    }`}
                   >
-                    <div className="flex items-center justify-center p-3 sm:p-5">
+                    <div className="flex items-center justify-center p-2.5 sm:p-3.5">
                       <img
                         src={src}
                         alt={caption || 'Imagem da matéria'}
                         loading="lazy"
                         decoding="async"
-                        className="w-auto h-auto max-h-[480px] max-w-full object-contain mx-auto rounded-2xl shadow-lg"
+                        className={`w-full h-auto max-h-[480px] object-contain mx-auto rounded-2xl ${
+                          isLightTheme ? '' : 'shadow-lg'
+                        }`}
                       />
                     </div>
                     {caption && (
@@ -382,6 +387,20 @@ export function NewsDetailPage() {
                 );
               }
               if (paragraph.includes('📅 Data:')) {
+                const lines = paragraph.split('\n').map((l) => l.trim()).filter(Boolean);
+                const dataLine =
+                  lines.find((l) => l.startsWith('📅 Data:'))?.replace('📅 Data:', '').trim() ||
+                  '7 de novembro (sábado)';
+                const horarioLine =
+                  lines.find((l) => l.startsWith('⏰ Horário:'))?.replace('⏰ Horário:', '').trim() ||
+                  'das 9h às 12h';
+                const rawLocal =
+                  lines.find((l) => l.startsWith('📍 Local:'))?.replace('📍 Local:', '').trim() ||
+                  'Auditório da DPE-TO (https://maps.app.goo.gl/DwZer5jK22cY6DWD7)';
+                const urlMatch = rawLocal.match(/\((https?:\/\/[^\s)]+)\)/);
+                const mapsHref = urlMatch?.[1] || null;
+                const localLabel = rawLocal.replace(/\((https?:\/\/[^\s)]+)\)/, '').trim();
+
                 return (
                   <div
                     key={idx}
@@ -393,24 +412,26 @@ export function NewsDetailPage() {
                     <div className="space-y-2.5 text-base sm:text-lg">
                       <div className="flex items-center gap-2 font-medium text-gray-800">
                         <span className="text-xl">📅</span>
-                        <span><strong>Data:</strong> 7 de novembro (sábado)</span>
+                        <span><strong>Data:</strong> {dataLine}</span>
                       </div>
                       <div className="flex items-center gap-2 font-medium text-gray-800">
                         <span className="text-xl">⏰</span>
-                        <span><strong>Horário:</strong> das 9h às 12h</span>
+                        <span><strong>Horário:</strong> {horarioLine}</span>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 font-medium text-gray-800">
                         <span className="text-xl">📍</span>
-                        <span><strong>Local:</strong> Auditório da DPE-TO</span>
-                        <a
-                          href="https://maps.app.goo.gl/DwZer5jK22cY6DWD7"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-brand-navy bg-brand-green hover:bg-brand-green-hover text-xs font-bold px-3.5 py-1.5 rounded-full transition-colors ml-1 shadow-sm"
-                        >
-                          <span>Abrir no Google Maps</span>
-                          <span className="text-xs">↗</span>
-                        </a>
+                        <span><strong>Local:</strong> {localLabel}</span>
+                        {mapsHref && (
+                          <a
+                            href={mapsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-brand-navy bg-brand-green hover:bg-brand-green-hover text-xs font-bold px-3.5 py-1.5 rounded-full transition-colors ml-1 shadow-sm"
+                          >
+                            <span>Abrir no Google Maps</span>
+                            <span className="text-xs">↗</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>

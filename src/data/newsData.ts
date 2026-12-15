@@ -26,6 +26,31 @@ export interface NewsItem {
 
 export const newsArticles: NewsItem[] = [
   {
+    id: 20,
+    slug: 'assembleia-geral-ordinaria-cooperg7-integracao-cooperativas-turismo-coop63',
+    image: '/assets/aistudio/Jullian_4c274532.jpeg',
+    category: 'Coop63',
+    categories: ['Coop63'],
+    title: 'COOP63 propõe integração entre cooperativas para fortalecer o turismo regional',
+    summary: 'Realizada em 14 de dezembro de 2026 no Sebrae (em frente à Havan), a assembleia contou com a presença do presidente da Coop63, Jullian, reforçando a integração cooperativa e o suporte ao turista na região.',
+    content: [
+      'A ASSEMBLEIA GERAL ORDINÁRIA – COOPERG7',
+      'No dia 14 de dezembro de 2026, foi realizada a Assembleia Geral Ordinária da COOPERG7, ocasião em que foi apresentado o projeto da COOP63 aos cooperados. O encontro também foi uma oportunidade para alinhar objetivos estratégicos, fortalecer o diálogo institucional e promover a atuação conjunta entre as cooperativas.',
+      '📅 Data: 14 de dezembro de 2026 (segunda-feira)\n⏰ Horário: Das 14h às 18h\n📍 Local: Sebrae, em frente à Havan (https://www.google.com/maps/search/?api=1&query=Sebrae+Palmas+TO)',
+      '### Integração das cooperativas e suporte ao turismo',
+      'Durante o encontro, Jullian, presidente da Coop63, destacou a ideia de integrar as cooperativas, criando um ecossistema de apoio e suporte ao turista que precisa se deslocar pela cidade e conhecer as atrações da natureza da região.',
+      '### Assuntos coletivos e planejamento para o futuro',
+      'Foram discutidos também assuntos de interesse coletivo e o planejamento para o futuro de nossas cooperativas, consolidando parcerias e caminhos para ampliar oportunidades.',
+      'Assim como na Coop63, a participação de cada cooperado é fundamental para o fortalecimento e o crescimento contínuo da nossa cooperativa.',
+      '### Demais fotos e registros',
+      'IMAGE:/assets/aistudio/DuasCooperativas_9dc4cbaf.jpeg | Representantes da Coop63 e da COOPERG7 reunidos durante a Assembleia Geral Ordinária no Sebrae',
+      'COOP63 — Mobilidade que conecta, cooperativismo que fortalece!'
+    ],
+    date: '14 de dezembro de 2026',
+    isoDate: '2026-12-14',
+    readTime: '2 min de leitura'
+  },
+  {
     id: 19,
     slug: 'parceria-fragata-lavajato-ducha-aspiracao-40-reais-cooperados-coop63',
     image: fragataAchievementImg,

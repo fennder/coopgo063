@@ -14,11 +14,11 @@ export function Testimonials() {
     },
     {
       id: 2,
-      name: 'Maria Oliveira',
+      name: 'Sarah Leão',
       role: 'Passageira Frequente',
-      content: 'Me sinto muito mais segura usando o aplicativo da cooperativa. Os motoristas são atenciosos e o atendimento é sempre rápido.',
+      content: 'Gente, todos os dias tenho andado com vocês. Antes, eu só andava em outros aplicativos, agora, só de Coop63. Motoristas educados, carros muito limpos e conservados (ao contrário da grande maioria dos carros dos concorrentes), ar condicionado sempre ligado (diferente dos outros que mat@m a gente de calor com o vidro aberto)... Enfim, uma ótima experiência. Espero que continuem assim! 😌. Parabéns e sucesso!',
       rating: 5,
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80'
+      image: '/assets/aistudio/PAssageiraCoop63semfundo_69a41801.png'
     },
     {
       id: 3,
@@ -47,17 +47,17 @@ export function Testimonials() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial) => (
-            <div key={testimonial.id} className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 relative">
+            <div key={testimonial.id} className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 relative flex flex-col">
               <Quote className="absolute top-6 right-6 w-10 h-10 text-brand-green/20" />
               <div className="flex gap-1 mb-6 text-yellow-400">
                 {[...Array(testimonial.rating)].map((_, i) => (
                   <Star key={i} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <p className="text-gray-700 italic mb-8 relative z-10">
+              <p className="text-gray-700 italic mb-8 relative z-10 flex-grow">
                 "{testimonial.content}"
               </p>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 mt-auto">
                 <img 
                   src={testimonial.image} 
                   alt={testimonial.name} 
@@ -65,7 +65,7 @@ export function Testimonials() {
                   height={56}
                   loading="lazy"
                   decoding="async"
-                  className="w-14 h-14 rounded-full object-cover border-2 border-brand-green"
+                  className="w-14 h-14 rounded-full object-cover object-top bg-brand-green/10 border-2 border-brand-green shrink-0"
                   referrerPolicy="no-referrer"
                 />
                 <div>
