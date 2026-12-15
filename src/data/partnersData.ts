@@ -41,6 +41,13 @@ export const partnersData: PartnerItem[] = [
     link: 'https://www.sicoob.com.br',
     active: true,
   },
+  {
+    id: 5,
+    name: 'Rádio Paz FM 89,9',
+    image: '/assets/aistudio/Gemini_Generated_Image_89ceeb4d871f962d_16769a9d.png',
+    link: 'https://radiopazpalmas.com.br',
+    active: true,
+  },
 ];
 
 export const activePartners: PartnerItem[] = partnersData.filter(
