@@ -7,6 +7,7 @@ import driverCycleImg from '../assets/images/motorista_ciclo_tenso_1796738517848
 import fragataAchievementImg from '../assets/images/conquista_fragata_camisa_branca_1796921334371.webp';
 import driverCoopShirtImg from '../assets/images/motorista_camisa_coop63_1794501549713.webp';
 import passengerNaturalImg from '../assets/images/passageira_natural_1791509954174.webp';
+import coop63FutureRoadImg from '../assets/images/coop63_rumo_2027_futuro_1797453682669.jpg';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63';
 
@@ -25,6 +26,28 @@ export interface NewsItem {
 }
 
 export const newsArticles: NewsItem[] = [
+  {
+    id: 21,
+    slug: 'primeira-quinzena-dezembro-1136-corridas-expectativa-2027-coop63',
+    image: coop63FutureRoadImg,
+    category: 'Motoristas',
+    categories: ['Motoristas'],
+    title: 'Coop63 supera 1.136 corridas na primeira quinzena de dezembro e projeta 2027 de carro rodando em Palmas',
+    summary: 'Com mais de 2 mil chamadas e 1.136 corridas finalizadas apenas nos primeiros 15 dias de dezembro, a Coop63 mostra força em Palmas e consolida a expectativa de um 2027 de carro rodando para os motoristas cooperados.',
+    content: [
+      'Primeira quinzena de dezembro já foi e a Coop63 está como?',
+      'A Coop63 começou dezembro com tudo e parece que os palmenses estão gostando da novidade: só na primeira quinzena de dezembro já foram finalizadas 1.136 corridas, com mais de 2 mil chamadas registradas na plataforma!',
+      '### Expectativa para 2027 é de carro rodando',
+      'Os números da primeira metade do mês confirmam que o modelo cooperativo ganhou força real nas ruas de Palmas — unindo passageiros que valorizam atendimento próximo e tarifa justa a motoristas que buscam mais autonomia e rentabilidade.',
+      'Com o ritmo acelerado de chamadas e a confiança crescente da população, a expectativa para 2027 é de carro rodando, ampliando ainda mais as oportunidades, a presença na cidade e os ganhos de quem constrói a cooperativa no dia a dia.',
+      '### Por que dirigir com a Coop63 rumo a 2027?',
+      '• Demanda real e crescente: mais de 2 mil chamadas e 1.136 corridas finalizadas logo na primeira quinzena de dezembro;\n• Mais retorno para quem dirige: modelo cooperado pensado para valorizar o trabalho do motorista;\n• Economia local fortalecida: o que é gerado em Palmas circula e reinveste na própria comunidade;\n• Visão de futuro: planejamento focado em crescimento sustentável e carro rodando o ano todo em 2027.',
+      'Quem já está na pista sente a diferença na prática — e para quem quer começar o próximo ano acelerando com mais respeito e parceria, o caminho está aberto. Coop63: juntos em direção ao futuro!'
+    ],
+    date: '16 de dezembro de 2026',
+    isoDate: '2026-12-16',
+    readTime: '2 min de leitura'
+  },
   {
     id: 20,
     slug: 'assembleia-geral-ordinaria-cooperg7-integracao-cooperativas-turismo-coop63',
