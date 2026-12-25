@@ -8,6 +8,72 @@
   --color-brand-navy-light: #141A24;
 }
 
+:root {
+  --theme-secondary: #6EF000;
+  --theme-ribbon: linear-gradient(90deg, #6EF000, #5ECC00, #6EF000);
+  --theme-glow: rgba(110, 240, 0, 0.14);
+}
+
+:root[data-theme="natal"] {
+  --color-brand-green: #F5C542;
+  --color-brand-green-hover: #E0AE2B;
+  --color-brand-navy: #081C15;
+  --color-brand-navy-light: #102A20;
+  --theme-secondary: #C81E1E;
+  --theme-ribbon: linear-gradient(90deg, #C81E1E 0%, #F5C542 25%, #0F5132 50%, #F5C542 75%, #C81E1E 100%);
+  --theme-glow: rgba(245, 197, 66, 0.16);
+}
+
+:root[data-theme="ano-novo"] {
+  --color-brand-green: #F2D06B;
+  --color-brand-green-hover: #E2BC4D;
+  --color-brand-navy: #0D0F18;
+  --color-brand-navy-light: #181C2E;
+  --theme-secondary: #E2E8F0;
+  --theme-ribbon: linear-gradient(90deg, #0D0F18 0%, #F2D06B 30%, #FFFFFF 50%, #F2D06B 70%, #0D0F18 100%);
+  --theme-glow: rgba(242, 208, 107, 0.18);
+}
+
+:root[data-theme="carnaval"] {
+  --color-brand-green: #FFD12E;
+  --color-brand-green-hover: #F0BE0A;
+  --color-brand-navy: #1C0B3B;
+  --color-brand-navy-light: #2B1259;
+  --theme-secondary: #EC4899;
+  --theme-ribbon: linear-gradient(90deg, #EC4899 0%, #FFD12E 28%, #14B8A6 55%, #8B5CF6 80%, #EC4899 100%);
+  --theme-glow: rgba(236, 72, 153, 0.18);
+}
+
+:root[data-theme="semana-santa"] {
+  --color-brand-green: #E5C878;
+  --color-brand-green-hover: #D4B45E;
+  --color-brand-navy: #1D1528;
+  --color-brand-navy-light: #2B203B;
+  --theme-secondary: #8B5CF6;
+  --theme-ribbon: linear-gradient(90deg, #1D1528 0%, #6D28D9 35%, #E5C878 50%, #6D28D9 65%, #1D1528 100%);
+  --theme-glow: rgba(229, 200, 120, 0.14);
+}
+
+:root[data-theme="tocantins"] {
+  --color-brand-green: #FFC700;
+  --color-brand-green-hover: #E6B300;
+  --color-brand-navy: #0A2558;
+  --color-brand-navy-light: #123678;
+  --theme-secondary: #38BDF8;
+  --theme-ribbon: linear-gradient(90deg, #0077C8 0%, #FFFFFF 36%, #FFC700 50%, #FFFFFF 64%, #0077C8 100%);
+  --theme-glow: rgba(255, 199, 0, 0.16);
+}
+
+:root[data-theme="proclamacao-republica"] {
+  --color-brand-green: #FEDF00;
+  --color-brand-green-hover: #E5C800;
+  --color-brand-navy: #0B1F4D;
+  --color-brand-navy-light: #132E6E;
+  --theme-secondary: #009C3B;
+  --theme-ribbon: linear-gradient(90deg, #009C3B 0%, #009C3B 34%, #FEDF00 34%, #FEDF00 66%, #0B1F4D 66%, #0B1F4D 100%);
+  --theme-glow: rgba(254, 223, 0, 0.15);
+}
+
 @layer base {
   html {
     scroll-padding-top: 5rem;
@@ -34,9 +100,145 @@
   will-change: transform;
 }
 
+@keyframes seasonalDrift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.55);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), 108vh, 0) rotate(var(--drift-rot, 180deg));
+    opacity: 0;
+  }
+}
+
+@keyframes seasonalTwinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.15);
+  }
+}
+
+.animate-seasonal-drift {
+  animation: seasonalDrift var(--drift-duration, 14s) linear var(--drift-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-seasonal-twinkle {
+  animation: seasonalTwinkle var(--twinkle-duration, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.seasonal-ribbon {
+  background: var(--theme-ribbon);
+}
+
+.seasonal-serenity-glow {
+  background: radial-gradient(ellipse at top center, rgba(229, 200, 120, 0.22), rgba(109, 40, 217, 0.08) 45%, transparent 75%);
+}
+
+.seasonal-civic-corner {
+  background: linear-gradient(90deg, #009C3B 0%, #009C3B 34%, #FEDF00 34%, #FEDF00 67%, #0B1F4D 67%, #0B1F4D 100%);
+}
+
+.seasonal-particle {
+  position: absolute;
+  top: -24px;
+  animation: seasonalDrift var(--drift-duration, 14s) linear var(--drift-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.seasonal-snowflake {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  --particle-opacity: 0.55;
+}
+
+.seasonal-snowflake-gold {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #F5C542;
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.65);
+  --particle-opacity: 0.62;
+}
+
+.seasonal-confetti {
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  --particle-opacity: 0.52;
+}
+
+.seasonal-confetti-0 { background-color: #FFD12E; }
+.seasonal-confetti-1 { background-color: #EC4899; }
+.seasonal-confetti-2 { background-color: #14B8A6; }
+.seasonal-confetti-3 { background-color: #A855F7; }
+
+.seasonal-particle-0  { left: 4%;  --drift-duration: 15s; --drift-delay: -1s;  --drift-x: 18px;  --drift-rot: 220deg; }
+.seasonal-particle-1  { left: 11%; --drift-duration: 18s; --drift-delay: -6s;  --drift-x: -16px; --drift-rot: 180deg; }
+.seasonal-particle-2  { left: 19%; --drift-duration: 13s; --drift-delay: -3s;  --drift-x: 24px;  --drift-rot: 260deg; }
+.seasonal-particle-3  { left: 26%; --drift-duration: 17s; --drift-delay: -9s;  --drift-x: -20px; --drift-rot: 200deg; }
+.seasonal-particle-4  { left: 34%; --drift-duration: 14s; --drift-delay: -4s;  --drift-x: 14px;  --drift-rot: 190deg; }
+.seasonal-particle-5  { left: 42%; --drift-duration: 19s; --drift-delay: -11s; --drift-x: -14px; --drift-rot: 250deg; }
+.seasonal-particle-6  { left: 50%; --drift-duration: 16s; --drift-delay: -2s;  --drift-x: 22px;  --drift-rot: 210deg; }
+.seasonal-particle-7  { left: 58%; --drift-duration: 13s; --drift-delay: -7s;  --drift-x: -22px; --drift-rot: 240deg; }
+.seasonal-particle-8  { left: 65%; --drift-duration: 18s; --drift-delay: -5s;  --drift-x: 16px;  --drift-rot: 170deg; }
+.seasonal-particle-9  { left: 73%; --drift-duration: 15s; --drift-delay: -10s; --drift-x: -18px; --drift-rot: 230deg; }
+.seasonal-particle-10 { left: 80%; --drift-duration: 14s; --drift-delay: -1s;  --drift-x: 20px;  --drift-rot: 200deg; }
+.seasonal-particle-11 { left: 87%; --drift-duration: 17s; --drift-delay: -8s;  --drift-x: -16px; --drift-rot: 270deg; }
+.seasonal-particle-12 { left: 92%; --drift-duration: 16s; --drift-delay: -3s;  --drift-x: -12px; --drift-rot: 190deg; }
+.seasonal-particle-13 { left: 96%; --drift-duration: 19s; --drift-delay: -12s; --drift-x: -24px; --drift-rot: 220deg; }
+
+.seasonal-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #F2D06B;
+  box-shadow: 0 0 10px rgba(242, 208, 107, 0.85);
+  animation: seasonalTwinkle var(--twinkle-duration, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.seasonal-sparkle-0  { top: 14%; left: 6%;  --twinkle-duration: 3.2s; --twinkle-delay: 0.2s; }
+.seasonal-sparkle-1  { top: 22%; left: 16%; --twinkle-duration: 4.1s; --twinkle-delay: 1.1s; }
+.seasonal-sparkle-2  { top: 18%; left: 28%; --twinkle-duration: 3.7s; --twinkle-delay: 0.5s; }
+.seasonal-sparkle-3  { top: 28%; left: 42%; --twinkle-duration: 4.4s; --twinkle-delay: 1.8s; }
+.seasonal-sparkle-4  { top: 16%; left: 56%; --twinkle-duration: 3.5s; --twinkle-delay: 0.9s; }
+.seasonal-sparkle-5  { top: 24%; left: 70%; --twinkle-duration: 4.0s; --twinkle-delay: 1.4s; }
+.seasonal-sparkle-6  { top: 15%; left: 84%; --twinkle-duration: 3.3s; --twinkle-delay: 0.3s; }
+.seasonal-sparkle-7  { top: 32%; left: 93%; --twinkle-duration: 4.2s; --twinkle-delay: 2.0s; }
+.seasonal-sparkle-8  { top: 44%; left: 9%;  --twinkle-duration: 3.8s; --twinkle-delay: 1.5s; }
+.seasonal-sparkle-9  { top: 52%; left: 90%; --twinkle-duration: 3.6s; --twinkle-delay: 0.7s; }
+.seasonal-sparkle-10 { top: 68%; left: 12%; --twinkle-duration: 4.5s; --twinkle-delay: 1.2s; }
+.seasonal-sparkle-11 { top: 74%; left: 86%; --twinkle-duration: 3.4s; --twinkle-delay: 0.4s; }
+.seasonal-sparkle-12 { top: 82%; left: 26%; --twinkle-duration: 4.0s; --twinkle-delay: 1.9s; }
+.seasonal-sparkle-13 { top: 80%; left: 72%; --twinkle-duration: 3.9s; --twinkle-delay: 0.6s; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-film {
+  .animate-hero-film,
+  .animate-seasonal-drift,
+  .animate-seasonal-twinkle,
+  .seasonal-particle,
+  .seasonal-sparkle {
     animation: none;
     transform: none;
+  }
+  .seasonal-particle,
+  .seasonal-sparkle {
+    display: none;
   }
 }

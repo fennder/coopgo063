@@ -8,6 +8,7 @@ import fragataAchievementImg from '../assets/images/conquista_fragata_camisa_bra
 import driverCoopShirtImg from '../assets/images/motorista_camisa_coop63_1794501549713.webp';
 import passengerNaturalImg from '../assets/images/passageira_natural_1791509954174.webp';
 import coop63FutureRoadImg from '../assets/images/coop63_rumo_2027_futuro_1797453682669.jpg';
+import coop63DriverIosImg from '../assets/images/coop63_motorista_ios_iphone_1797753590633.jpg';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63';
 
@@ -26,6 +27,28 @@ export interface NewsItem {
 }
 
 export const newsArticles: NewsItem[] = [
+  {
+    id: 22,
+    slug: 'aplicativo-coop63-motorista-disponivel-para-ios-iphone-app-store',
+    image: coop63DriverIosImg,
+    category: 'Motoristas',
+    categories: ['Motoristas'],
+    title: 'App Coop63 Motorista já está disponível para iPhone (iOS) na Apple App Store',
+    summary: 'Atendendo a um pedido frequente da categoria, o aplicativo oficial Coop63 Motorista acaba de chegar à Apple App Store para usuários de iPhone (iOS), facilitando a entrada de novos cooperados e ampliando a frota em Palmas.',
+    content: [
+      'A Coop63 acaba de dar mais um passo importante para facilitar o dia a dia de quem dirige pela cooperativa: o aplicativo oficial Coop63 Motorista já está disponível para download em iPhone (iOS) diretamente na Apple App Store!',
+      'Com a chegada à loja oficial da Apple, motoristas que utilizam dispositivos iOS passam a contar com a mesma praticidade, estabilidade e recursos do sistema já disponíveis para Android na Google Play.',
+      '### Onde baixar o App Coop63 Motorista no iPhone',
+      'Você já pode instalar o aplicativo diretamente pelo link oficial na Apple App Store: https://apps.apple.com/br/app/coop63-motorista/id6846868547',
+      'Também é possível acessar o botão Apple (iOS) e o QR Code exclusivo diretamente aqui no site, na página Para Motoristas.',
+      '### Mais motoristas conectados, mais corridas e taxa zero',
+      '• Acesso completo no iPhone (iOS) e Android: agora ninguém fica de fora por causa do aparelho;\n• Sem passe antecipado e sem taxa por corrida: na Coop63 você roda com mais rentabilidade e previsibilidade;\n• Cadastro simples e suporte local: atendimento presencial e online em Palmas para orientar cada novo cooperado;\n• Frota pronta para 2027: mais veículos conectados para atender à demanda crescente dos passageiros na cidade.',
+      'Se você usa iPhone e estava esperando o lançamento para começar a rodar com a Coop63, baixe agora na App Store, finalize seu cadastro e venha construir uma mobilidade mais justa no Tocantins!'
+    ],
+    date: '20 de dezembro de 2026',
+    isoDate: '2026-12-20',
+    readTime: '2 min de leitura'
+  },
   {
     id: 21,
     slug: 'primeira-quinzena-dezembro-1136-corridas-expectativa-2027-coop63',

@@ -18,6 +18,7 @@ import {
   Handshake
 } from 'lucide-react';
 import { Logo } from './Logo';
+import { SeasonalRibbon } from './SeasonalDecorations';
 import { trackEvent } from '../utils/analytics';
 import { hasPartners } from '../data/partnersData';
 
@@ -159,6 +160,7 @@ export function Header() {
             </button>
           </div>
         </div>
+        <SeasonalRibbon />
       </header>
 
       {/* Mobile Priority Side Navigation (Drawer) */}

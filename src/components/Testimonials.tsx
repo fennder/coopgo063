@@ -22,11 +22,11 @@ export function Testimonials() {
     },
     {
       id: 3,
-      name: 'Carlos Mendes',
-      role: 'Motorista Cooperado',
-      content: 'A união faz a força. Com a Coop63, temos voz e conseguimos lutar por melhorias reais para a nossa categoria.',
+      name: 'Mario Luiz Gemelli',
+      role: 'Passageiro',
+      content: 'Que aplicativo incrível! 🚗✨ Carros sempre limpos e impecáveis, motoristas bem preparados e atendimento de excelência. Segurança, conforto e profissionalismo em cada viagem! Parabéns por oferecer um serviço que realmente faz a diferença! 👏🏆',
       rating: 5,
-      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80'
+      image: '/assets/aistudio/mariogemelli_7396f20f.jpg'
     }
   ];
 

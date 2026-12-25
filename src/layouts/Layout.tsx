@@ -4,6 +4,8 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CookieConsentBanner } from '../components/CookieConsentBanner';
 import { ComunicadoModal } from '../components/ComunicadoModal';
+import { SeasonalGreetingBar, SeasonalAmbientOverlay } from '../components/SeasonalDecorations';
+import { ThemeSwitcherModal } from '../components/ThemeSwitcherModal';
 import { CookieConsentSettings } from '../utils/cookies';
 import { initAnalytics, resetLastTrackedPath, syncAnalyticsConsent, trackPageView } from '../utils/analytics';
 
@@ -46,9 +48,12 @@ export function Layout() {
     <div className="min-h-screen flex flex-col bg-white font-sans text-gray-900">
       <Header />
       <main className="flex-grow pt-[72px] lg:pt-[88px]">
+        <SeasonalGreetingBar />
         <Outlet />
       </main>
       <Footer />
+      <SeasonalAmbientOverlay />
+      <ThemeSwitcherModal />
       <CookieConsentBanner />
       <ComunicadoModal />
       <ScrollRestoration />

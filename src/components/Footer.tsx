@@ -4,6 +4,7 @@ import { Facebook, Instagram, Youtube, MapPin, Phone, Mail, Clock } from 'lucide
 import { Logo } from './Logo';
 import { trackEvent } from '../utils/analytics';
 import { hasPartners } from '../data/partnersData';
+import { OPEN_THEME_MODAL_EVENT } from '../config/themes';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -162,6 +163,14 @@ export function Footer() {
               className="text-gray-400 hover:text-brand-green font-medium transition-colors cursor-pointer"
             >
               Cookies
+            </button>
+            <span className="text-gray-700">•</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent(OPEN_THEME_MODAL_EVENT))}
+              className="text-gray-400 hover:text-brand-green font-medium transition-colors cursor-pointer"
+            >
+              Tema
             </button>
             <span className="text-gray-700">•</span>
             <span className="text-gray-400">

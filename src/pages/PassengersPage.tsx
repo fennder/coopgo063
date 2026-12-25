@@ -122,7 +122,7 @@ export function PassengersPage() {
         </div>
       </section>
 
-      <AppDownload />
+      <AppDownload variant="passenger" />
       <CTA />
     </div>
   );
