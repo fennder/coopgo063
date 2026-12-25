@@ -4,6 +4,7 @@ export type ThemeId =
   | 'ano-novo'
   | 'carnaval'
   | 'semana-santa'
+  | 'aniversario-palmas'
   | 'proclamacao-republica'
   | 'tocantins';
 
@@ -95,6 +96,8 @@ export function getThemeDateRangeLabel(id: ThemeId, year: number): string {
       const { start, end } = getSemanaSantaWindow(year);
       return `${formatShortPtBr(start)} – ${formatShortPtBr(end)} (${year})`;
     }
+    case 'aniversario-palmas':
+      return '17 mai – 22 mai (20 mai)';
     case 'tocantins':
       return '01 out – 07 out (Data Magna: 05 out)';
     case 'proclamacao-republica':
@@ -132,6 +135,11 @@ export function resolveAutoTheme(date: Date = new Date()): ThemeId {
     return 'semana-santa';
   }
 
+  // Aniversário de Palmas: 17 a 22 de maio (20 de maio)
+  if (month === 5 && day >= 17 && day <= 22) {
+    return 'aniversario-palmas';
+  }
+
   // Criação do Estado do Tocantins / Data Magna: 1º a 7 de outubro (5 de outubro)
   if (month === 10 && day >= 1 && day <= 7) {
     return 'tocantins';
@@ -161,7 +169,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     id: 'natal',
     name: 'Natal',
     shortName: 'Natal',
-    description: 'Verde pinho, dourado festivo e detalhes em vermelho natalino.',
+    description: 'Luzes natalinas piscantes, neve e brilhos dourados em movimento.',
     greeting: 'Feliz Natal! Que sua jornada seja repleta de paz, saúde e boas viagens.',
     swatches: ['#081C15', '#F5C542', '#C81E1E'],
     periodLabel: '01 dez – 26 dez',
@@ -172,7 +180,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     id: 'ano-novo',
     name: 'Confraternização Universal',
     shortName: 'Ano Novo',
-    description: 'Noite meia-noite e dourado champanhe para celebrar o novo ano.',
+    description: 'Fogos de artifício animados e brilhos dourados champanhe.',
     greeting: 'Feliz Ano Novo! Desejamos um ano próspero, seguro e de muitas conquistas.',
     swatches: ['#0D0F18', '#F2D06B', '#CBD5E1'],
     periodLabel: '27 dez – 06 jan',
@@ -183,7 +191,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     id: 'carnaval',
     name: 'Carnaval',
     shortName: 'Carnaval',
-    description: 'Violeta vibrante, amarelo solar e confetes discretos em movimento.',
+    description: 'Confetes e serpentinas coloridas dançando em clima de festa.',
     greeting: 'Bom Carnaval! Curta a folia com segurança — conte com a Coop63 para ir e voltar.',
     swatches: ['#1C0B3B', '#FFD12E', '#EC4899'],
     periodLabel: 'Data móvel',
@@ -194,7 +202,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     id: 'semana-santa',
     name: 'Semana Santa / Paixão de Cristo',
     shortName: 'Semana Santa',
-    description: 'Ameixa litúrgico e dourado sereno em clima de respeito e reflexão.',
+    description: 'Luz dourada serena e partículas suaves em clima de reflexão.',
     greeting: 'Desejamos uma Semana Santa de paz, reflexão e união junto à família.',
     swatches: ['#1D1528', '#E5C878', '#8B5CF6'],
     periodLabel: 'Data móvel',
@@ -202,10 +210,21 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     navyHex: '#1D1528',
   },
   {
+    id: 'aniversario-palmas',
+    name: 'Aniversário de Palmas',
+    shortName: 'Palmas',
+    description: 'Bandeira de Palmas flamejante ao vento e raios solares da capital.',
+    greeting: 'Parabéns, Palmas! 20 de Maio — orgulho de mover a capital do Tocantins.',
+    swatches: ['#0A2E6E', '#FFC700', '#0EA5E9'],
+    periodLabel: '17 mai – 22 mai',
+    accentHex: '#FFC700',
+    navyHex: '#0A2E6E',
+  },
+  {
     id: 'tocantins',
     name: 'Criação do Estado do Tocantins',
     shortName: 'Data Magna TO',
-    description: 'Azul real, amarelo sol e faixa branca em homenagem à Data Magna.',
+    description: 'Bandeira do Tocantins flamejante e brilho do sol de 24 pontas.',
     greeting: 'Viva o Tocantins! Orgulho de conectar Palmas e todo o nosso estado.',
     swatches: ['#0A2558', '#FFC700', '#38BDF8'],
     periodLabel: '01 out – 07 out',
@@ -216,7 +235,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     id: 'proclamacao-republica',
     name: 'Proclamação da República',
     shortName: 'República',
-    description: 'Azul cívico, amarelo ouro e verde bandeira em celebração ao 15 de novembro.',
+    description: 'Bandeira do Brasil flamejante e faíscas cívicas em verde e ouro.',
     greeting: '15 de Novembro — Dia da Proclamação da República.',
     swatches: ['#0B1F4D', '#FEDF00', '#009C3B'],
     periodLabel: '12 nov – 16 nov',
