@@ -194,8 +194,11 @@ async function generateArticleOgImage(article) {
     const meta = await sharp(srcPath).metadata();
     const imgW = meta.width || 1200;
     const imgH = meta.height || 630;
+    const primaryCategoryRaw = cleanTextForVectorFont(
+      (article.categories && article.categories[0]) || article.category || 'Coop63'
+    ).toUpperCase();
     const aspectRatio = imgW / imgH;
-    const useContain = aspectRatio < 1.25 || aspectRatio > 1.95;
+    const useContain = aspectRatio < 1.25 || aspectRatio > 1.95 || primaryCategoryRaw === 'PROMOÇÕES';
 
     // 1. Showcase frame na direita (486 x 542, cantos arredondados 24px)
     const FRAME_W = 486;

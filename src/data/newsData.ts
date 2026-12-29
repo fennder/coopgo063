@@ -30,7 +30,7 @@ export const newsArticles: NewsItem[] = [
   {
     id: 23,
     slug: 'regulamento-campanha-viaje-mais-conheca-o-tocantins-2027-jalapao-serras-gerais',
-    image: '/assets/aistudio/folder_coop63_640x275_imagens_reais_658db958.png',
+    image: '/assets/aistudio/coop63_coopergecet_640x480_alta_definicao_633bbe30.png',
     category: 'Promoções',
     categories: ['Promoções'],
     title: 'Regulamento da Campanha “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
