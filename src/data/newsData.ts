@@ -30,11 +30,11 @@ export const newsArticles: NewsItem[] = [
   {
     id: 23,
     slug: 'regulamento-campanha-viaje-mais-conheca-o-tocantins-2027-jalapao-serras-gerais',
-    image: '/assets/aistudio/Folder_Viaje_Mais_Conheca_o_Tocantins_640x275_correto_a3d39cb1.png',
+    image: '/assets/aistudio/folder_coop63_640x275_imagens_reais_658db958.png',
     category: 'Promoções',
     categories: ['Promoções'],
     title: 'Regulamento da Campanha “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
-    summary: 'Programa de descontos em pacotes turísticos para o Jalapão e as Serras Gerais: edição 2027. Confira na íntegra o regulamento oficial da campanha promovida pela COOP63 em parceria com a COOPERG7.',
+    summary: 'Programa de descontos em pacotes turísticos para o Jalapão e as Serras Gerais: edição 2027. Confira na íntegra o regulamento oficial da campanha promovida pela COOP63 em parceria com a COOPERGECET.',
     content: [
       'PDF:/assets/aistudio/Regulamento_Viaje_Mais_COOP63_2027_-_ABNT_0149d61a.pdf | Regulamento Oficial Completo (PDF — 8 páginas) | Campanha Anual “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
       'COOPGO63 – COOPERATIVA DE TRANSPORTE PRIVADO DE PASSAGEIROS DO ESTADO DO TOCANTINS',
