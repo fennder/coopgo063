@@ -36,9 +36,9 @@ export const newsArticles: NewsItem[] = [
     title: 'Regulamento da Campanha “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
     summary: 'Programa de descontos em pacotes turísticos para o Jalapão e as Serras Gerais: edição 2027. Confira na íntegra o regulamento oficial da campanha promovida pela COOP63 em parceria com a COOPERGECET.',
     content: [
-      'PDF:/assets/aistudio/Regulamento_Viaje_Mais_COOP63_2027_-_ABNT_0149d61a.pdf | Regulamento Oficial Completo (PDF — 8 páginas) | Campanha Anual “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
+      'PDF:/assets/aistudio/Regulamento_Viaje_Mais_COOP63_2027_-_ABNT_0149d61a.pdf | Regulamento Oficial Completo (PDF — 8 páginas) | Campanha “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
       'COOPGO63 – COOPERATIVA DE TRANSPORTE PRIVADO DE PASSAGEIROS DO ESTADO DO TOCANTINS',
-      'REGULAMENTO DA CAMPANHA ANUAL “VIAJE MAIS, CONHEÇA O TOCANTINS!”\nPrograma de descontos em pacotes turísticos para o Jalapão e as Serras Gerais: edição 2027',
+      'REGULAMENTO DA CAMPANHA “VIAJE MAIS, CONHEÇA O TOCANTINS!”\nPrograma de descontos em pacotes turísticos para o Jalapão e as Serras Gerais: edição 2027',
       '### 1 IDENTIFICAÇÃO E FINALIDADE',
       '1.1 A campanha “Viaje Mais, Conheça o Tocantins!” (Campanha) é promovida pela COOPGO63 – Cooperativa de Transporte Privado de Passageiros do Estado do Tocantins, inscrita no CNPJ sob o nº 68.699.797/0001-09, com sede na Quadra ARSE 51, Alameda 13, QI K, s/n, Lote 08, Sala 01, Plano Diretor Sul, CEP 77021-680, Palmas, TO, que atua sob o nome de divulgação COOP63 (Organizadora), em parceria com a COOPERGECET – Cooperativa dos Guias, Empresários e Guias Ambientais do Estado do Tocantins, inscrita no CNPJ sob o nº 41.346.998/0001-68, com sede no Res. Coqueirinho (Chácara Pica Pau), nº 16, Taquaruçu Grande, CEP 77249-899, Palmas, TO (Parceira Turística).',
       '1.2 A Campanha tem por finalidade incentivar o uso do aplicativo COOP63 e reconhecer a frequência dos passageiros, por meio de descontos na compra de pacotes turísticos participantes, com destino ao Jalapão e às Serras Gerais, no estado do Tocantins.',
@@ -114,7 +114,7 @@ export const newsArticles: NewsItem[] = [
       '### APÊNDICE A – EXEMPLOS DE ENQUADRAMENTO',
       'Nos exemplos a seguir, contam somente as corridas finalizadas e validadas no sistema COOP63:',
       'a) passageiro com 28 corridas no ano: não alcança faixa de desconto;\nb) passageiro com 42 corridas no ano: tem 5% de desconto em um pacote participante;\nc) passageiro com 63 corridas no ano: tem 10% de desconto em um pacote participante;\nd) passageiro com 95 corridas no ano: tem 15% de desconto em um pacote participante, percentual que substitui os das faixas anteriores;\ne) passageiro que alcança 30 corridas em abril e usa o desconto de 5% em junho: não recebe novo desconto, mesmo que depois alcance 50 ou 70 corridas;\nf) passageiro que alcança 30 corridas em abril, não usa o desconto e chega a 70 corridas em setembro: pode usar 15% em um pacote participante.',
-      'PDF:/assets/aistudio/Regulamento_Viaje_Mais_COOP63_2027_-_ABNT_0149d61a.pdf | Regulamento Oficial Completo (PDF — 8 páginas) | Campanha Anual “Viaje Mais, Conheça o Tocantins!” — Edição 2027'
+      'PDF:/assets/aistudio/Regulamento_Viaje_Mais_COOP63_2027_-_ABNT_0149d61a.pdf | Regulamento Oficial Completo (PDF — 8 páginas) | Campanha “Viaje Mais, Conheça o Tocantins!” — Edição 2027'
     ],
     date: '28 de dezembro de 2026',
     isoDate: '2026-12-28',
