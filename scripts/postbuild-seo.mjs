@@ -194,7 +194,8 @@ async function generateArticleOgImage(article) {
     const meta = await sharp(srcPath).metadata();
     const imgW = meta.width || 1200;
     const imgH = meta.height || 630;
-    const isPortraitOrSquare = imgW / imgH < 1.25;
+    const aspectRatio = imgW / imgH;
+    const useContain = aspectRatio < 1.25 || aspectRatio > 1.95;
 
     // 1. Showcase frame na direita (486 x 542, cantos arredondados 24px)
     const FRAME_W = 486;
@@ -203,7 +204,7 @@ async function generateArticleOgImage(article) {
     const FRAME_Y = 44;
 
     let rawShowcase;
-    if (isPortraitOrSquare) {
+    if (useContain) {
       const bgBlur = await sharp(srcPath)
         .resize(FRAME_W, FRAME_H, { fit: 'cover', position: 'center' })
         .blur(20)

@@ -9,7 +9,7 @@ export function NewsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['Todos', 'Comunicado', 'Motoristas', 'Passageiros', 'Coop63'];
+  const categories = ['Todos', 'Comunicado', 'Motoristas', 'Passageiros', 'Coop63', 'Promoções'];
 
   const filteredNews = useMemo(() => {
     return newsArticles.filter((item) => {

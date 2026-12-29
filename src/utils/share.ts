@@ -8,6 +8,7 @@ const CATEGORY_EMOJI: Record<NewsCategory, string> = {
   Motoristas: '🚘',
   Passageiros: '💚',
   Coop63: '🤝',
+  Promoções: '🎁',
 };
 
 export type ShareCardVariant = 'og' | 'instagram_story' | 'instagram_feed';

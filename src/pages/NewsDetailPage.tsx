@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { newsArticles } from '../data/newsData';
 import { partnersData } from '../data/partnersData';
-import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, MapPin, ExternalLink, Handshake } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, MapPin, ExternalLink, Handshake, FileText, Download } from 'lucide-react';
 import { CTA } from '../components/CTA';
 import { SeoHead } from '../components/SeoHead';
 import { ShareNewsModal } from '../components/ShareNewsModal';
@@ -164,7 +164,7 @@ export function NewsDetailPage() {
           </div>
 
           {/* Featured Image */}
-          <div className="relative rounded-3xl overflow-hidden shadow-xl mb-10 bg-brand-navy/95 flex items-center justify-center min-h-[320px] sm:min-h-[440px] max-h-[600px]">
+          <div className="relative rounded-3xl overflow-hidden shadow-xl mb-10 bg-brand-navy/95 flex items-center justify-center min-h-[200px] sm:min-h-[260px] max-h-[600px]">
             <div
               className="absolute inset-0 bg-cover bg-center filter blur-2xl opacity-40 scale-110 pointer-events-none"
               style={{ backgroundImage: `url(${article.image})` }}
@@ -176,7 +176,7 @@ export function NewsDetailPage() {
               fetchPriority="high"
               loading="eager"
               referrerPolicy="no-referrer"
-              className="relative z-10 w-auto h-full max-h-[580px] max-w-full object-contain mx-auto py-2 sm:py-3 shadow-2xl rounded-2xl"
+              className="relative z-10 w-full h-auto max-h-[580px] object-contain mx-auto shadow-2xl rounded-2xl"
             />
           </div>
 
@@ -545,6 +545,113 @@ export function NewsDetailPage() {
                   </div>
                 );
               }
+              if (paragraph.startsWith('TABLE:')) {
+                const lines = paragraph
+                  .replace('TABLE:', '')
+                  .trim()
+                  .split('\n')
+                  .map((l) => l.trim())
+                  .filter(Boolean);
+                const titleLine = lines[0] || '';
+                const sourceLine =
+                  lines[lines.length - 1]?.startsWith('Fonte:') ? lines[lines.length - 1] : '';
+                const dataLines = sourceLine ? lines.slice(1, -1) : lines.slice(1);
+                const rows = dataLines.map((line) => line.split('|').map((c) => c.trim()));
+                const headers = rows[0] || [];
+                const bodyRows = rows.slice(1);
+
+                return (
+                  <div
+                    key={idx}
+                    className="not-prose my-8 rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white"
+                  >
+                    {titleLine && (
+                      <div className="bg-brand-navy px-5 py-3.5 text-white font-bold text-sm sm:text-base">
+                        {titleLine}
+                      </div>
+                    )}
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse">
+                        <thead>
+                          <tr className="bg-gray-50 border-b border-gray-200">
+                            {headers.map((head, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className="px-5 py-3.5 text-xs sm:text-sm font-extrabold text-brand-navy uppercase tracking-wide"
+                              >
+                                {head}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-100">
+                          {bodyRows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-gray-50/70 transition-colors">
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`px-5 py-3.5 text-sm sm:text-base tabular-nums ${
+                                    cIdx === row.length - 1
+                                      ? 'font-black text-brand-navy'
+                                      : 'font-medium text-gray-700'
+                                  }`}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {sourceLine && (
+                      <div className="px-5 py-2.5 bg-gray-50 border-t border-gray-100 text-xs text-gray-500">
+                        {sourceLine}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              if (paragraph.startsWith('PDF:')) {
+                const [pdfUrl, pdfTitle, pdfSubtitle] = paragraph
+                  .replace('PDF:', '')
+                  .split('|')
+                  .map((s) => s.trim());
+                if (!pdfUrl) return null;
+
+                return (
+                  <div
+                    key={idx}
+                    className="not-prose my-8 p-5 sm:p-6 rounded-2xl bg-brand-navy text-white border border-brand-green/35 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-11 h-11 rounded-xl bg-brand-green/15 border border-brand-green/40 flex items-center justify-center text-brand-green shrink-0">
+                        <FileText className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-extrabold text-base sm:text-lg text-white leading-snug">
+                          {pdfTitle || 'Documento Oficial (PDF)'}
+                        </h4>
+                        {pdfSubtitle && (
+                          <p className="text-xs sm:text-sm text-gray-300 mt-0.5">
+                            {pdfSubtitle}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <a
+                      href={pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      className="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-hover text-brand-navy px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm transition-colors shrink-0 shadow-sm w-full sm:w-auto"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Baixar PDF oficial</span>
+                    </a>
+                  </div>
+                );
+              }
               return (
                 <p key={idx} className="whitespace-pre-line">
                   {paragraph.split(/(https?:\/\/[^\s]+)/g).map((part, pIdx) => {
@@ -560,16 +667,20 @@ export function NewsDetailPage() {
                       );
                     }
                     if (/^https?:\/\//.test(part)) {
+                      const cleanUrl = part.replace(/[.,;:)]+$/, '');
+                      const trailing = part.slice(cleanUrl.length);
                       return (
-                        <a
-                          key={pIdx}
-                          href={part}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-brand-navy font-bold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors"
-                        >
-                          {part}
-                        </a>
+                        <React.Fragment key={pIdx}>
+                          <a
+                            href={cleanUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-brand-navy font-bold underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors break-all"
+                          >
+                            {cleanUrl}
+                          </a>
+                          {trailing}
+                        </React.Fragment>
                       );
                     }
                     return part;
