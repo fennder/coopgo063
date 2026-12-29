@@ -48,6 +48,13 @@ export const partnersData: PartnerItem[] = [
     link: 'https://radiopazpalmas.com.br',
     active: true,
   },
+  {
+    id: 6,
+    name: 'COOPERGECET',
+    image: '/assets/aistudio/Logo_Coopergecet_3.jpg_916c9934.jpeg',
+    link: 'https://jalapaojunto.com.br/',
+    active: true,
+  },
 ];
 
 export const activePartners: PartnerItem[] = partnersData.filter(
