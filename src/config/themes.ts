@@ -82,19 +82,33 @@ export function getSemanaSantaWindow(year: number): { start: Date; end: Date } {
   };
 }
 
-export function getThemeDateRangeLabel(id: ThemeId, year: number): string {
+export function getThemeDateRangeLabel(id: ThemeId, year: number, referenceDate?: Date): string {
   switch (id) {
     case 'natal':
       return '01 dez – 26 dez';
     case 'ano-novo':
       return '27 dez – 06 jan';
     case 'carnaval': {
-      const { start, end } = getCarnavalWindow(year);
-      return `${formatShortPtBr(start)} – ${formatShortPtBr(end)} (${year})`;
+      let targetYear = year;
+      if (referenceDate) {
+        const currentWindow = getCarnavalWindow(year);
+        if (toDayKey(referenceDate) > toDayKey(currentWindow.end)) {
+          targetYear = year + 1;
+        }
+      }
+      const { start, end } = getCarnavalWindow(targetYear);
+      return `${formatShortPtBr(start)} – ${formatShortPtBr(end)} (${targetYear})`;
     }
     case 'semana-santa': {
-      const { start, end } = getSemanaSantaWindow(year);
-      return `${formatShortPtBr(start)} – ${formatShortPtBr(end)} (${year})`;
+      let targetYear = year;
+      if (referenceDate) {
+        const currentWindow = getSemanaSantaWindow(year);
+        if (toDayKey(referenceDate) > toDayKey(currentWindow.end)) {
+          targetYear = year + 1;
+        }
+      }
+      const { start, end } = getSemanaSantaWindow(targetYear);
+      return `${formatShortPtBr(start)} – ${formatShortPtBr(end)} (${targetYear})`;
     }
     case 'aniversario-palmas':
       return '17 mai – 22 mai (20 mai)';
@@ -194,7 +208,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     description: 'Confetes e serpentinas coloridas dançando em clima de festa.',
     greeting: 'Bom Carnaval! Curta a folia com segurança — conte com a Coop63 para ir e voltar.',
     swatches: ['#1C0B3B', '#FFD12E', '#EC4899'],
-    periodLabel: 'Data móvel',
+    periodLabel: '05 fev – 10 fev (2027)',
     accentHex: '#FFD12E',
     navyHex: '#1C0B3B',
   },
@@ -205,7 +219,7 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     description: 'Luz dourada serena e partículas suaves em clima de reflexão.',
     greeting: 'Desejamos uma Semana Santa de paz, reflexão e união junto à família.',
     swatches: ['#1D1528', '#E5C878', '#8B5CF6'],
-    periodLabel: 'Data móvel',
+    periodLabel: '21 mar – 28 mar (2027)',
     accentHex: '#E5C878',
     navyHex: '#1D1528',
   },

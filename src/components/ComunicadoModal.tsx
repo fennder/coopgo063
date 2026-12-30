@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Megaphone, Calendar, Tag, X, CheckCircle2, ArrowRight } from 'lucide-react';
-import { newsArticles, NewsItem } from '../data/newsData';
+import { publishedNewsArticles, NewsItem } from '../data/newsData';
 import { getCookie, setCookie } from '../utils/cookies';
 import { trackEvent } from '../utils/analytics';
 
@@ -72,7 +72,7 @@ export function ComunicadoModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   const latestComunicado: NewsItem | undefined = useMemo(() => {
-    return newsArticles.find((article) => {
+    return publishedNewsArticles.find((article) => {
       const cats = article.categories ?? [article.category];
       return cats.includes('Comunicado');
     });

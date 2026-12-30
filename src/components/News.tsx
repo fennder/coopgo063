@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Megaphone, ArrowRight } from 'lucide-react';
-import { newsArticles } from '../data/newsData';
+import { publishedNewsArticles } from '../data/newsData';
 
 export function News() {
-  const newsItems = newsArticles.slice(0, 4);
+  const newsItems = publishedNewsArticles.slice(0, 4);
 
   return (
     <section id="noticias" className="py-24 bg-brand-navy">

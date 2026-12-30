@@ -85,14 +85,18 @@ export function Partners() {
                           placement: 'home_carousel',
                         })
                       }
-                      className="group w-full max-w-md h-36 sm:h-40 rounded-3xl bg-white border border-gray-200 hover:border-brand-green shadow-sm hover:shadow-xl transition-all flex items-center justify-center p-6 sm:p-8"
+                      className={`group w-full max-w-md h-36 sm:h-40 rounded-3xl border hover:border-brand-green shadow-sm hover:shadow-xl transition-all flex items-center justify-center p-6 sm:p-8 ${
+                        partner.darkBg ? 'bg-black border-gray-800' : 'bg-white border-gray-200'
+                      }`}
                     >
                       <img
                         src={partner.image}
                         alt={partner.name}
                         loading="lazy"
                         decoding="async"
-                        className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        className={`max-h-20 sm:max-h-24 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 ${
+                          partner.invertColors ? 'invert' : ''
+                        }`}
                       />
                     </a>
                   </div>

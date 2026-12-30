@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, ChevronRight } from 'lucide-react';
 import { CTA } from '../components/CTA';
-import { newsArticles } from '../data/newsData';
+import { publishedNewsArticles } from '../data/newsData';
 import { SeoHead } from '../components/SeoHead';
 
 export function NewsPage() {
@@ -12,7 +12,7 @@ export function NewsPage() {
   const categories = ['Todos', 'Comunicado', 'Motoristas', 'Passageiros', 'Coop63', 'Promoções'];
 
   const filteredNews = useMemo(() => {
-    return newsArticles.filter((item) => {
+    return publishedNewsArticles.filter((item) => {
       const itemCats = item.categories ?? [item.category];
       const matchesCategory =
         selectedCategory === 'Todos' ||

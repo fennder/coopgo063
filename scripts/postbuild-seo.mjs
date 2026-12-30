@@ -141,7 +141,7 @@ async function loadNewsArticles() {
 
   try {
     const mod = await import(`${pathToFileURL(tmpFile).href}?t=${Date.now()}`);
-    return mod.newsArticles || [];
+    return mod.publishedNewsArticles || (mod.newsArticles || []).filter((item) => item.status === 'Publicado');
   } finally {
     fs.rmSync(tmpFile, { force: true });
   }

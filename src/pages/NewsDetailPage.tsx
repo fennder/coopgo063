@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { newsArticles } from '../data/newsData';
+import { publishedNewsArticles } from '../data/newsData';
 import { partnersData } from '../data/partnersData';
 import { ArrowLeft, Calendar, Clock, Share2, Tag, ChevronRight, MapPin, ExternalLink, Handshake, FileText, Download } from 'lucide-react';
 import { CTA } from '../components/CTA';
@@ -12,7 +12,7 @@ export function NewsDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [isShareModalOpen, setIsShareModalOpen] = React.useState(false);
 
-  const article = newsArticles.find(
+  const article = publishedNewsArticles.find(
     (item) => item.slug === id || item.id === Number(id)
   );
 
@@ -38,7 +38,7 @@ export function NewsDetailPage() {
     );
   }
 
-  const related = newsArticles.filter((item) => item.id !== article.id).slice(0, 3);
+  const related = publishedNewsArticles.filter((item) => item.id !== article.id).slice(0, 3);
   const articlePath = `/noticias/${article.slug}`;
   const articleAbsoluteUrl = getNewsCanonicalUrl(article.slug);
   const articleOgImageUrl = getNewsOgImageUrl(article.slug);
@@ -459,7 +459,9 @@ export function NewsDetailPage() {
                         alt={partner.name}
                         loading="lazy"
                         decoding="async"
-                        className="max-h-20 w-auto max-w-full object-contain"
+                        className={`max-h-20 w-auto max-w-full object-contain ${
+                          partner.invertColors ? 'invert' : ''
+                        }`}
                       />
                     </a>
                     <div className="flex-1 text-center sm:text-left">

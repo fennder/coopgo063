@@ -4,6 +4,8 @@ export interface PartnerItem {
   image: string;
   link: string;
   active?: boolean;
+  darkBg?: boolean;
+  invertColors?: boolean;
 }
 
 /**
@@ -54,6 +56,14 @@ export const partnersData: PartnerItem[] = [
     image: '/assets/aistudio/Logo_Coopergecet_3.jpg_916c9934.jpeg',
     link: 'https://jalapaojunto.com.br/',
     active: true,
+  },
+  {
+    id: 7,
+    name: 'BEM Corretora - Thayná Andrade',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-30_at_17.36.57_e2efffbc.jpeg',
+    link: 'https://www.instagram.com/thaynaseguros',
+    active: true,
+    invertColors: true,
   },
 ];
 

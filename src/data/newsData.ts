@@ -11,6 +11,7 @@ import coop63FutureRoadImg from '../assets/images/coop63_rumo_2027_futuro_179745
 import coop63DriverIosImg from '../assets/images/coop63_motorista_ios_iphone_1797753590633.jpg';
 
 export type NewsCategory = 'Comunicado' | 'Motoristas' | 'Passageiros' | 'Coop63' | 'Promoções';
+export type NewsStatus = 'Publicado' | 'Revisar' | 'Rascunho';
 
 export interface NewsItem {
   id: number;
@@ -24,6 +25,7 @@ export interface NewsItem {
   date: string;
   isoDate: string;
   readTime: string;
+  status: NewsStatus;
 }
 
 export const newsArticles: NewsItem[] = [
@@ -31,6 +33,7 @@ export const newsArticles: NewsItem[] = [
     id: 23,
     slug: 'regulamento-campanha-viaje-mais-conheca-o-tocantins-2027-jalapao-serras-gerais',
     image: '/assets/aistudio/coop63_coopergecet_640x480_alta_definicao_633bbe30.png',
+    status: 'Publicado',
     category: 'Promoções',
     categories: ['Promoções'],
     title: 'Regulamento da Campanha “Viaje Mais, Conheça o Tocantins!” — Edição 2027',
@@ -124,6 +127,7 @@ export const newsArticles: NewsItem[] = [
     id: 22,
     slug: 'aplicativo-coop63-motorista-disponivel-para-ios-iphone-app-store',
     image: coop63DriverIosImg,
+    status: 'Publicado',
     category: 'Motoristas',
     categories: ['Motoristas'],
     title: 'App Coop63 Motorista já está disponível para iPhone (iOS) na Apple App Store',
@@ -138,14 +142,15 @@ export const newsArticles: NewsItem[] = [
       '• Acesso completo no iPhone (iOS) e Android: agora ninguém fica de fora por causa do aparelho;\n• Sem passe antecipado e sem taxa por corrida: na Coop63 você roda com mais rentabilidade e previsibilidade;\n• Cadastro simples e suporte local: atendimento presencial e online em Palmas para orientar cada novo cooperado;\n• Frota pronta para 2027: mais veículos conectados para atender à demanda crescente dos passageiros na cidade.',
       'Se você usa iPhone e estava esperando o lançamento para começar a rodar com a Coop63, baixe agora na App Store, finalize seu cadastro e venha construir uma mobilidade mais justa no Tocantins!'
     ],
-    date: '20 de dezembro de 2026',
-    isoDate: '2026-12-20',
+    date: '26 de dezembro de 2026',
+    isoDate: '2026-12-26',
     readTime: '2 min de leitura'
   },
   {
     id: 21,
     slug: 'primeira-quinzena-dezembro-1136-corridas-expectativa-2027-coop63',
     image: coop63FutureRoadImg,
+    status: 'Publicado',
     category: 'Motoristas',
     categories: ['Motoristas'],
     title: 'Coop63 supera 1.136 corridas na primeira quinzena de dezembro e projeta 2027 de carro rodando em Palmas',
@@ -168,6 +173,7 @@ export const newsArticles: NewsItem[] = [
     id: 20,
     slug: 'assembleia-geral-ordinaria-cooperg7-integracao-cooperativas-turismo-coop63',
     image: '/assets/aistudio/Jullian_4c274532.jpeg',
+    status: 'Publicado',
     category: 'Coop63',
     categories: ['Coop63'],
     title: 'COOP63 propõe integração entre cooperativas para fortalecer o turismo regional',
@@ -193,6 +199,7 @@ export const newsArticles: NewsItem[] = [
     id: 19,
     slug: 'parceria-fragata-lavajato-ducha-aspiracao-40-reais-cooperados-coop63',
     image: fragataAchievementImg,
+    status: 'Publicado',
     category: 'Motoristas',
     categories: ['Motoristas', 'Coop63'],
     title: 'Nova conquista para os cooperados: parceria com o Grupo Fragata Lavajato garante ducha + aspiração por R$ 40,00',
@@ -218,6 +225,7 @@ export const newsArticles: NewsItem[] = [
     id: 18,
     slug: 'motorista-voce-ja-parou-para-pensar-no-ciclo-do-passe',
     image: driverCycleImg,
+    status: 'Publicado',
     category: 'Motoristas',
     categories: ['Motoristas'],
     title: 'Motorista, você já parou para pensar no ciclo em que está preso?',
@@ -252,6 +260,7 @@ export const newsArticles: NewsItem[] = [
     id: 17,
     slug: 'coop63-oferece-solucao-mobilidade-corporativa-empresas-instituicoes-palmas',
     image: corporateHeroImg,
+    status: 'Publicado',
     category: 'Comunicado',
     categories: ['Comunicado', 'Coop63'],
     title: 'COOP63 oferece solução de mobilidade corporativa para empresas e instituições em Palmas',
@@ -281,6 +290,7 @@ export const newsArticles: NewsItem[] = [
     id: 16,
     slug: 'cartao-fidelidade-coop63-cada-10-corridas-ganhe-10-reais-credito',
     image: '/assets/aistudio/Cartao_11973902.jpeg',
+    status: 'Publicado',
     category: 'Comunicado',
     categories: ['Passageiros', 'Comunicado'],
     title: 'Cartão Fidelidade COOP63: a cada 10 corridas, ganhe R$ 10,00 em crédito!',
@@ -302,6 +312,7 @@ export const newsArticles: NewsItem[] = [
     id: 15,
     slug: 'visita-institucional-da-ocb-sede-coop63',
     image: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_11.17.47__1__4bb5f274.jpeg',
+    status: 'Publicado',
     category: 'Comunicado',
     categories: ['Coop63', 'Comunicado'],
     title: 'Visita Institucional da OCB reforça apoio e integração com a COOP63',
@@ -324,6 +335,7 @@ export const newsArticles: NewsItem[] = [
     id: 14,
     slug: 'janeirao-2027-coop63-sem-passe-taxa-zero-km-mais-bem-pago',
     image: '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.44.41_40e5c99b.jpeg',
+    status: 'Publicado',
     category: 'Comunicado',
     categories: ['Comunicado', 'Motoristas'],
     title: 'Janeirão 2027 COOP63: em mês de férias e recesso, faz sentido pagar para rodar?',
@@ -350,6 +362,7 @@ export const newsArticles: NewsItem[] = [
     id: 13,
     slug: 'agradecimento-aos-cooperados-coop63-759-corridas-30-dias',
     image: newsAppImg,
+    status: 'Publicado',
     category: 'Comunicado',
     categories: ['Comunicado', 'Motoristas', 'Coop63'],
     title: 'Agradecimento aos Cooperados – COOP63: 759 corridas finalizadas nos primeiros 30 dias',
@@ -375,6 +388,7 @@ export const newsArticles: NewsItem[] = [
     id: 12,
     slug: 'promocao-10-reais-credito-coop63-mais-2000-passageiros-cadastrados',
     image: '/assets/aistudio/promocao10_a0a1ff38.jpeg',
+    status: 'Publicado',
     category: 'Coop63',
     categories: ['Passageiros', 'Motoristas', 'Coop63'],
     title: 'Promoção de R$ 10,00 em crédito é finalizada com sucesso e supera 2.000 passageiros cadastrados',
@@ -398,6 +412,7 @@ export const newsArticles: NewsItem[] = [
     id: 11,
     slug: 'stj-suspende-liminar-trabalhista-passe-motoristas-uber',
     image: stjDriverImg,
+    status: 'Publicado',
     category: 'Motoristas',
     title: 'STJ suspende liminar trabalhista e libera provisoriamente o “Passe para Motoristas” da Uber',
     summary: 'Decisão do ministro Raul Araújo divulgada em 17 de novembro permite a retomada imediata das cobranças da assinatura enquanto o tribunal define se o caso cabe à Justiça Comum ou à Trabalhista.',
@@ -422,6 +437,7 @@ export const newsArticles: NewsItem[] = [
     id: 10,
     slug: 'diretrizes-corridas-supermercado-aplicativo-coop63',
     image: supermarketImg,
+    status: 'Publicado',
     category: 'Comunicado',
     title: 'Comunicado Oficial: Diretrizes para Corridas de Supermercado no Aplicativo',
     summary: 'Informações importantes para cooperados sobre a opção "Supermercado" nas configurações do aplicativo Coop63. Saiba quando ativar e como funciona o atendimento.',
@@ -444,6 +460,7 @@ export const newsArticles: NewsItem[] = [
     id: 9,
     slug: 'justica-trabalho-suspende-passe-motoristas-uber',
     image: driverInCarImg,
+    status: 'Publicado',
     category: 'Motoristas',
     title: 'Justiça do Trabalho suspende “Passe para Motoristas” da Uber em todo o país',
     summary: 'Liminar atende a pedido do Ministério Público do Trabalho e proíbe a cobrança antecipada para que motoristas aceitem corridas. Entenda a decisão e o modelo da COOP63, em que não existe passe.',
@@ -473,6 +490,7 @@ export const newsArticles: NewsItem[] = [
     id: 8,
     slug: 'coop63-experience-quanto-passes-custam-motorista-dono',
     image: '/assets/aistudio/Presid_26eb7b3d.webp',
+    status: 'Publicado',
     category: 'Coop63',
     title: 'No Coop63 Experience, presidente mostra quanto os passes custam e apresenta o modelo em que o motorista é dono',
     summary: 'Jullian Miranda colocou no telão a conta dos passes cobrados pelas plataformas e explicou por que, na Coop63, o motorista não paga taxa e recebe o melhor valor do km em Palmas.',
@@ -501,6 +519,7 @@ export const newsArticles: NewsItem[] = [
     id: 7,
     slug: 'coop63-experience-inovacao-forca-cooperativista',
     image: '/assets/aistudio/IMG_8576_1f8ca5f0.webp',
+    status: 'Publicado',
     category: 'Coop63',
     title: 'Coop63 Experience: Inovação e Força Cooperativista',
     summary: 'O evento reuniu cooperados para debater o futuro da mobilidade, celebrar conquistas e fortalecer o cooperativismo.',
@@ -516,10 +535,11 @@ export const newsArticles: NewsItem[] = [
     isoDate: '2026-11-07',
     readTime: '4 min de leitura'
   },
-  /*{
+  {
     id: 6,
     slug: 'novos-pontos-embarque-desembarque-mapeados',
     image: newsAppImg,
+    status: 'Rascunho',
     category: 'Comunicado',
     title: 'Novos pontos de embarque e desembarque mapeados na cidade',
     summary: 'Confira os novos pontos de apoio para mais comodidade nas suas viagens. Mapeamos os locais mais estratégicos.',
@@ -531,11 +551,12 @@ export const newsArticles: NewsItem[] = [
     date: '30 de outubro de 2026',
     isoDate: '2026-10-30',
     readTime: '3 min de leitura'
-  },*/
+  },
   {
     id: 5,
     slug: 'campanha-motorista-valorizado-reconhecido',
     image: driverCoopShirtImg,
+    status: 'Publicado',
     category: 'Motoristas',
     title: 'Campanha: Motorista Valorizado e Reconhecido',
     summary: 'A Coop63 valoriza quem move a nossa cidade! Conheça as premiações e incentivos exclusivos para os cooperados este mês.',
@@ -552,6 +573,7 @@ export const newsArticles: NewsItem[] = [
     id: 4,
     slug: 'dicas-seguranca-praticidade-viagens-diarias',
     image: passengerNaturalImg,
+    status: 'Publicado',
     category: 'Passageiros',
     title: 'Dicas de segurança e praticidade para suas viagens diárias',
     summary: 'Confira nossas recomendações para uma viagem ainda mais segura, desde a solicitação até a chegada ao seu destino.',
@@ -565,10 +587,11 @@ export const newsArticles: NewsItem[] = [
     isoDate: '2026-10-20',
     readTime: '3 min de leitura'
   },
-  /*{
+  {
     id: 3,
     slug: 'assembleia-geral-ordinaria-prestacao-contas',
     image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&fm=webp',
+    status: 'Rascunho',
     category: 'Coop63',
     title: 'Assembleia Geral Ordinária de Prestação de Contas',
     summary: 'Participe da assembleia da cooperativa e ajude a deliberar sobre novos investimentos e melhorias para a nossa frota.',
@@ -580,11 +603,12 @@ export const newsArticles: NewsItem[] = [
     date: '14 de outubro de 2026',
     isoDate: '2026-10-14',
     readTime: '2 min de leitura'
-  },*/
-  /*{
+  },
+  {
     id: 2,
     slug: 'parceria-redes-postos-combustivel',
     image: 'https://images.unsplash.com/photo-1616455579100-2ceaa4eb2d37?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&fm=webp',
+    status: 'Rascunho',
     category: 'Motoristas',
     title: 'Parceria com Redes de Postos de Combustível',
     summary: 'Fechamos uma nova parceria com redes de postos, oferecendo descontos expressivos no litro do combustível para motoristas cadastrados.',
@@ -596,11 +620,12 @@ export const newsArticles: NewsItem[] = [
     date: '06 de outubro de 2026',
     isoDate: '2026-10-06',
     readTime: '3 min de leitura'
-  },*/
+  },
   {
     id: 1,
     slug: 'atualizacao-aplicativo-coop63-versao-2-4',
     image: newsAppImg,
+    status: 'Publicado',
     category: 'Coop63',
     title: 'Nova atualização do Aplicativo Coop63 disponível para download',
     summary: 'Versão 2.4 traz melhorias de estabilidade, menor consumo de bateria e cálculo de trajetos mais veloz.',
@@ -614,3 +639,10 @@ export const newsArticles: NewsItem[] = [
     readTime: '2 min de leitura'
   }
 ];
+
+/**
+ * Apenas notícias com status 'Publicado' são exibidas no site, sitemap e cards de compartilhamento.
+ */
+export const publishedNewsArticles: NewsItem[] = newsArticles.filter(
+  (article) => article.status === 'Publicado'
+);

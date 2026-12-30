@@ -21,7 +21,8 @@ export function ThemeSwitcherModal() {
     closeModal,
   } = useTheme();
 
-  const currentYear = useMemo(() => new Date().getFullYear(), []);
+  const today = useMemo(() => new Date(), []);
+  const currentYear = today.getFullYear();
   const autoTheme = THEME_MAP[autoThemeId];
 
   useEffect(() => {
@@ -162,7 +163,7 @@ export function ThemeSwitcherModal() {
                 {THEME_DEFINITIONS.map((theme) => {
                   const isSelected = preference === theme.id;
                   const isCurrentlyRendered = activeThemeId === theme.id;
-                  const dateRange = getThemeDateRangeLabel(theme.id, currentYear);
+                  const dateRange = getThemeDateRangeLabel(theme.id, currentYear, today);
 
                   return (
                     <button
