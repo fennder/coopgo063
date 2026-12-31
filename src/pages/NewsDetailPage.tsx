@@ -743,15 +743,33 @@ export function NewsDetailPage() {
                   to={`/noticias/${item.slug}`}
                   className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col group"
                 >
-                  <div className="h-40 overflow-hidden relative">
+                  <div
+                    className={`h-40 overflow-hidden relative ${
+                      item.imageFit === 'contain' ? 'bg-brand-navy' : ''
+                    }`}
+                  >
+                    {item.imageFit === 'contain' && (
+                      <img
+                        src={item.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover blur-md opacity-45 scale-110 pointer-events-none"
+                      />
+                    )}
                     <img
                       src={item.image}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className={
+                        item.imageFit === 'contain'
+                          ? 'relative z-10 w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300'
+                          : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'
+                      }
                     />
-                    <div className="absolute top-3 left-3 right-3 flex flex-wrap gap-1">
+                    <div className="absolute z-20 top-3 left-3 right-3 flex flex-wrap gap-1">
                       {(item.categories ?? [item.category]).map((cat) => (
                         <span
                           key={cat}

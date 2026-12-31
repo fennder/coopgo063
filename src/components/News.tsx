@@ -31,15 +31,34 @@ export function News() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {newsItems.map((item) => (
             <div key={item.id} className="bg-white rounded-2xl overflow-hidden shadow-lg group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
-              <Link to={`/noticias/${item.slug}`} className="relative h-48 overflow-hidden block">
+              <Link
+                to={`/noticias/${item.slug}`}
+                className={`relative h-48 overflow-hidden block ${
+                  item.imageFit === 'contain' ? 'bg-brand-navy' : ''
+                }`}
+              >
+                {item.imageFit === 'contain' && (
+                  <img
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover blur-md opacity-45 scale-110 pointer-events-none"
+                  />
+                )}
                 <img 
                   src={item.image} 
                   alt={item.title} 
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className={
+                    item.imageFit === 'contain'
+                      ? 'relative z-10 w-full h-full object-contain p-1.5 transition-transform duration-700 group-hover:scale-105'
+                      : 'w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
+                  }
                 />
-                <div className="absolute top-4 left-4 right-4 flex flex-wrap gap-1.5">
+                <div className="absolute z-20 top-4 left-4 right-4 flex flex-wrap gap-1.5">
                   {(item.categories ?? [item.category]).map((cat) => (
                     <span
                       key={cat}

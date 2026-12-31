@@ -17,6 +17,7 @@ export interface NewsItem {
   id: number;
   slug: string;
   image: string;
+  imageFit?: 'cover' | 'contain';
   category: NewsCategory;
   categories?: NewsCategory[];
   title: string;
@@ -29,6 +30,32 @@ export interface NewsItem {
 }
 
 export const newsArticles: NewsItem[] = [
+  {
+    id: 24,
+    slug: 'parceria-bem-corretora-bp-seguradora-desconto-seguro-automotivo-cooperados-coop63',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-30_at_18.20.47_2c6e622b.jpeg',
+    imageFit: 'contain',
+    status: 'Publicado',
+    category: 'Motoristas',
+    categories: ['Motoristas'],
+    title: 'Parceria COOP63, BEM Corretora e BP Seguradora oferece mais de 20% de desconto em seguro automotivo para cooperados',
+    summary: 'Segurança para seu veículo e tranquilidade para sua jornada: motoristas cooperados da COOP63 contam com mais de 20% de desconto em todas as mensalidades e atendimento exclusivo com a corretora Thayná Andrade.',
+    content: [
+      'Ser cooperado da COOP63 tem vantagens que vão além do dia a dia nas corridas. Em uma parceria especial com a BEM Corretora e a BP Seguradora, os motoristas cooperados agora contam com condições exclusivas para proteger o seu veículo com mais tranquilidade e economia.',
+      'Com o lema “Segurança para seu veículo. Tranquilidade para sua jornada!”, a iniciativa garante mais de 20% de desconto em todas as mensalidades do seguro automotivo, oferecendo proteção real para quem está sempre na estrada.',
+      '### Principais benefícios para cooperados COOP63',
+      '• Mais de 20% de desconto em todas as mensalidades;\n• Seguro Automotivo com condições especiais para proteger o seu veículo;\n• Atendimento personalizado e dedicado aos motoristas da cooperativa;\n• Condições exclusivas para cooperados COOP63.',
+      '### Atendimento exclusivo para cooperados',
+      'Todo o atendimento aos motoristas cooperados da COOP63 é conduzido de forma exclusiva pela corretora Thayná Andrade, da BEM Corretora, garantindo orientação clara e ágil na contratação e no suporte do seu seguro.',
+      'WhatsApp para atendimento e cotações: (31) 9555-7711 — https://wa.me/553195557711',
+      'Instagram da parceira: https://www.instagram.com/thaynaseguros',
+      'PARTNER:7',
+      'Dirija com mais tranquilidade! Conte com a COOP63, a BEM Corretora e a BP Seguradora para seguir protegido em cada viagem.'
+    ],
+    date: '30 de dezembro de 2026',
+    isoDate: '2026-12-30',
+    readTime: '2 min de leitura'
+  },
   {
     id: 23,
     slug: 'regulamento-campanha-viaje-mais-conheca-o-tocantins-2027-jalapao-serras-gerais',
